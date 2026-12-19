@@ -51,6 +51,10 @@ export PROJECT_NAME ASSETS_DIR BASE_DIR RESULTS_ROOT GPUS EVAL_ALL_CANDIDATES EV
 
 mkdir -p "${RESULTS_ROOT}/logs" "${BASE_DIR}" "${TMPDIR}"
 JOB_LOG="${RESULTS_ROOT}/logs/job_bord_qwen_coder_$(date +%Y%m%d_%H%M%S).log"
+export JOB_LOG
+export BORD_HF_PUSH="${BORD_HF_PUSH:-1}"
+export BORD_HF_LOG_REPO="${BORD_HF_LOG_REPO:-sonspeed/bord-results}"
+export BORD_HF_QWEN_MODEL_REPO="${BORD_HF_QWEN_MODEL_REPO:-sonspeed/bord-qwen}"
 exec > >(tee -a "${JOB_LOG}") 2>&1
 
 echo "=== BORD Qwen2.5-Coder FULL job start: $(date '+%F %T') ==="
@@ -79,62 +83,73 @@ if torch.cuda.is_available():
 '
 
 # ============================================================================
+# 0. PRE-FLIGHT UNIT TESTS (verify P1/Bridge/P2 gradients & invariants)
+# ============================================================================
+echo; echo ">>> [0/9] Running BORD unit tests (tools/test_bord.py)"
+python "${ROOT}/tools/test_bord.py"
+
+# ============================================================================
 # 1. MAIN BORD RUN (Qwen2.5-Coder 7B -> 1.5B, WASD Table 8)
-#    Default: Top-64 + exact logsumexp rest bucket (151k vocab safe), K=3, r=16,
+#    Full-Vocab RKL + Full-Vocab JSD (same loss as GPT-2 full), K=3, r=16,
 #    gamma=0.5, mu=0.02, Subspace Sum lam* init, Phase-2 Group-Mixture Q_bar_P1.
 # ============================================================================
-echo; echo ">>> [1/9] MAIN BORD Qwen2.5-Coder (Top-64 + exact rest, Bi-Ortho, Q_bar_P1)"
-RUN_NAME="bord_qwen_main_k3_r16_top64rest_g0p5_mu0p02" \
+MAIN_RUN="bord_qwen_main_k3_r16_fullvocab_g0p5_mu0p02"
+echo; echo ">>> [1/9] MAIN BORD Qwen2.5-Coder (Full-Vocab + Full JSD, K=3 r=16, Bi-Ortho mu=0.02, Q_bar_P1)"
+VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+    RUN_NAME="${MAIN_RUN}" \
     bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
 if [ "${RUN_ABLATIONS}" = "1" ]; then
     # ------------------------------------------------------------------------
-    # 2. Ablation A1: Single-LoRA matched total rank (K=1, r=48, alpha=192)
+    # 2. Ablation A1: Single-LoRA matched total rank (K=1, r=48 = K*r, Full-Vocab)
     # ------------------------------------------------------------------------
-    echo; echo ">>> [2/9] ABLATION A1: Single-LoRA matched rank (K=1, r=48)"
-    K=1 RANK=48 ALPHA=192 GAMMA_MAX=0.0 MU_ORTHO=0.0 ORTHO_MODE=none \
+    echo; echo ">>> [2/9] ABLATION A1: Single-LoRA matched rank (K=1, r=48, Full-Vocab)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full \
+        K=1 RANK=48 ALPHA=192 INIT_SCALE=0.01 GAMMA_MAX=0.0 MU_ORTHO=0.0 ORTHO_MODE=none \
         SUM_LAMBDAS="1.0" INCLUDE_TIES=0 P2_INIT=sum P2_ANCHOR=group_mix \
-        RUN_NAME="bord_qwen_abl_A1_single_lora_r48" \
+        RUN_NAME="bord_qwen_abl_A1_single_lora_r48_fullvocab" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
     # ------------------------------------------------------------------------
-    # 3. Ablation A2: Top-64 only (no rest bucket)
+    # 3-4. Ablation A4: Gamma sweep (gamma=0.0 no splitting; gamma=1.0 boundary check)
     # ------------------------------------------------------------------------
-    echo; echo ">>> [3/9] ABLATION A2: Top-64 only (no rest bucket)"
-    VOCAB_MODE=top64_only \
-        RUN_NAME="bord_qwen_abl_A2_top64_only_norest" \
+    echo; echo ">>> [3/9] ABLATION A4a: gamma_max=0.0 (no JSD repulsion, r=16, Full-Vocab)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+        GAMMA_MAX=0.0 \
+        RUN_NAME="bord_qwen_abl_A4a_gamma0p0_r16_fullvocab" \
+        bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
+
+    echo; echo ">>> [4/9] ABLATION A4b: gamma_max=1.0 (Theorem 4.3 boundary check, r=16, Full-Vocab)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+        GAMMA_MAX=1.0 \
+        RUN_NAME="bord_qwen_abl_A4b_gamma1p0_r16_fullvocab" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
     # ------------------------------------------------------------------------
-    # 4. Ablation A4: gamma=0.0 (no JSD repulsion) vs default 0.5
+    # 5. Ablation A5: B-only ortho (like old OS-VDKL) vs Bi-ortho (A+B)
     # ------------------------------------------------------------------------
-    echo; echo ">>> [4/9] ABLATION A4a: gamma_max=0.0 (no JSD repulsion)"
-    GAMMA_MAX=0.0 \
-        RUN_NAME="bord_qwen_abl_A4a_gamma0p0" \
+    echo; echo ">>> [5/9] ABLATION A5: B-only orthogonality (no A-ortho, r=16, Full-Vocab)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+        ORTHO_MODE=b_only \
+        RUN_NAME="bord_qwen_abl_A5_b_only_r16_fullvocab" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
     # ------------------------------------------------------------------------
-    # 5. Ablation A5: B-only ortho vs Bi-ortho (A+B)
+    # 6. Ablation A6: TIES Merge init vs BORD Subspace Sum init (controlled P1 from MAIN)
     # ------------------------------------------------------------------------
-    echo; echo ">>> [5/9] ABLATION A5: B-only orthogonality (no A-ortho)"
-    ORTHO_MODE=b_only \
-        RUN_NAME="bord_qwen_abl_A5_b_only_ortho" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
-
-    # ------------------------------------------------------------------------
-    # 6. Ablation A6: TIES merge init vs BORD Subspace Sum init
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [6/9] ABLATION A6: TIES merge init for Phase 2"
-    P2_INIT=ties \
-        RUN_NAME="bord_qwen_abl_A6_ties_init" \
+    echo; echo ">>> [6/9] ABLATION A6: TIES merge init for Phase 2 (reuses MAIN P1)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+        REUSE_P1_RUN="${MAIN_RUN}" P2_INIT=ties \
+        RUN_NAME="bord_qwen_abl_A6_ties_init_r16_fullvocab" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
     # ------------------------------------------------------------------------
     # 7. Ablation A7: Phase-2 single best expert p_E anchor vs Group Mixture Q_bar_P1
     # ------------------------------------------------------------------------
-    echo; echo ">>> [7/9] ABLATION A7: Phase-2 single expert p_E anchor"
-    P2_ANCHOR=single_expert \
-        RUN_NAME="bord_qwen_abl_A7_p2_single_expert" \
+    echo; echo ">>> [7/9] ABLATION A7: Phase-2 single expert p_E anchor (reuses MAIN P1)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+        REUSE_P1_RUN="${MAIN_RUN}" P2_ANCHOR=single_expert \
+        RUN_NAME="bord_qwen_abl_A7_p2_single_expert_r16_fullvocab" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
     # ------------------------------------------------------------------------
@@ -142,12 +157,13 @@ if [ "${RUN_ABLATIONS}" = "1" ]; then
     # ------------------------------------------------------------------------
     echo; echo ">>> [8/9] ABLATION B1: Direct 1-Phase FKL(p_T||q_S) + beta*RKL(q_S||p_T)"
     SKIP_PHASE1=1 P2_ANCHOR=teacher \
-        RUN_NAME="bord_qwen_abl_B1_direct_1phase_teacher" \
+        RUN_NAME="bord_qwen_abl_B1_direct_1phase_teacher_v2" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 
-    echo; echo ">>> [9/9] ABLATION B2: Phase-1 Subspace Sum Init + Phase-2 RKL(q_S||p_T)"
-    P2_ANCHOR=teacher \
-        RUN_NAME="bord_qwen_abl_B2_p2_anchor_teacher" \
+    echo; echo ">>> [9/9] ABLATION B2: Phase-1 Subspace Sum Init + Phase-2 RKL(q_S||p_T) (reuses MAIN P1)"
+    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=16 ALPHA=64 INIT_SCALE=0.01 MU_ORTHO=0.02 \
+        REUSE_P1_RUN="${MAIN_RUN}" P2_ANCHOR=teacher \
+        RUN_NAME="bord_qwen_abl_B2_p2_anchor_teacher_r16_fullvocab" \
         bash "${ROOT}/scripts/run_bord.sh" --preset qwen25_coder_1.5b
 fi
 
@@ -180,4 +196,13 @@ if paths:
         fstr = f"{runs['final']:.2f}" if "final" in runs else "-"
         print(f"{tag:<44} | {base:>6} | {emean:>7} | {ostr:>6} | {mstr:>6} | {fstr:>6} | {vs}")
 PY
+if [ "${BORD_HF_PUSH:-1}" = "1" ]; then
+    HF_HUB_OFFLINE=0 python "${ROOT}/tools/push_bord_hf.py" \
+        --family qwen_coder --run-tag master \
+        --results-dir "${RESULTS_ROOT}" \
+        --extra-file "${JOB_LOG}" \
+        --log-repo "${BORD_HF_LOG_REPO}" \
+        --model-repo "${BORD_HF_QWEN_MODEL_REPO}" \
+        || echo "[hf] master summary push failed"
+fi
 echo "=== BORD Qwen2.5-Coder FULL job finished: $(date '+%F %T') ==="

@@ -51,6 +51,10 @@ export PROJECT_NAME ASSETS_DIR BASE_DIR RESULTS_ROOT GPUS EVAL_ALL_CANDIDATES EV
 
 mkdir -p "${RESULTS_ROOT}/logs" "${BASE_DIR}" "${TMPDIR}"
 JOB_LOG="${RESULTS_ROOT}/logs/job_bord_gpt2_$(date +%Y%m%d_%H%M%S).log"
+export JOB_LOG
+export BORD_HF_PUSH="${BORD_HF_PUSH:-1}"
+export BORD_HF_LOG_REPO="${BORD_HF_LOG_REPO:-sonspeed/bord-results}"
+export BORD_HF_GPT2_MODEL_REPO="${BORD_HF_GPT2_MODEL_REPO:-sonspeed/bord-gpt2}"
 exec > >(tee -a "${JOB_LOG}") 2>&1
 
 echo "=== BORD GPT-2 FULL job start: $(date '+%F %T') ==="
@@ -233,4 +237,13 @@ if paths:
         handle.write("\n")
     print(f"\nSaved master summary -> {os.path.join(root, 'master_summary.md')} & master_summary.json")
 PY
+if [ "${BORD_HF_PUSH:-1}" = "1" ]; then
+    HF_HUB_OFFLINE=0 python "${ROOT}/tools/push_bord_hf.py" \
+        --family gpt2 --run-tag master \
+        --results-dir "${RESULTS_ROOT}" \
+        --extra-file "${JOB_LOG}" \
+        --log-repo "${BORD_HF_LOG_REPO}" \
+        --model-repo "${BORD_HF_GPT2_MODEL_REPO}" \
+        || echo "[hf] master summary push failed"
+fi
 echo "=== BORD GPT-2 FULL job finished: $(date '+%F %T') ==="

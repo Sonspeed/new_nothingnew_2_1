@@ -165,6 +165,63 @@ RUN_RESULTS_DIR="${RESULTS_ROOT}/${RUN_TAG}"
 LOG_DIR="${RUN_RESULTS_DIR}/logs"
 mkdir -p "${P1_DIR}" "${CACHE}" "${P2_DIR}" "${SAVED_MODEL_DIR}" "${LOG_DIR}" "${TMPDIR}"
 
+BORD_HF_PUSH="${BORD_HF_PUSH:-1}"
+BORD_HF_LOG_REPO="${BORD_HF_LOG_REPO:-sonspeed/bord-results}"
+if [ "${FAMILY}" = "qwen_coder" ]; then
+    BORD_HF_MODEL_REPO="${BORD_HF_MODEL_REPO:-${BORD_HF_QWEN_MODEL_REPO:-sonspeed/bord-qwen}}"
+else
+    BORD_HF_MODEL_REPO="${BORD_HF_MODEL_REPO:-${BORD_HF_GPT2_MODEL_REPO:-sonspeed/bord-gpt2}}"
+fi
+HF_WATCH_PID=""
+HF_STOP_FILE="${TMPDIR}/bord_hf_stop_${RUN_TAG}_$$"
+export BORD_HF_PUSH BORD_HF_LOG_REPO BORD_HF_MODEL_REPO
+
+hf_push_args() {
+    HF_PUSH_ARGS=(
+        --family "${FAMILY}"
+        --run-tag "${RUN_TAG}"
+        --results-dir "${RUN_RESULTS_DIR}"
+        --run-dir "${RUN_DIR}"
+        --saved-model-dir "${SAVED_MODEL_DIR}"
+        --log-repo "${BORD_HF_LOG_REPO}"
+        --model-repo "${BORD_HF_MODEL_REPO}"
+    )
+    if [ -n "${JOB_LOG:-}" ]; then
+        HF_PUSH_ARGS+=(--extra-file "${JOB_LOG}")
+    fi
+}
+
+hf_push_now() {
+    if [ "${BORD_HF_PUSH}" != "1" ]; then
+        return 0
+    fi
+    hf_push_args
+    HF_HUB_OFFLINE=0 python "${ROOT}/tools/push_bord_hf.py" "${HF_PUSH_ARGS[@]}" || echo "[hf] push failed; training continues"
+}
+
+start_hf_watch() {
+    if [ "${BORD_HF_PUSH}" != "1" ]; then
+        echo "[hf] BORD_HF_PUSH=0, skip Hub upload"
+        return 0
+    fi
+    rm -f "${HF_STOP_FILE}"
+    hf_push_args
+    HF_HUB_OFFLINE=0 python "${ROOT}/tools/push_bord_hf.py" \
+        "${HF_PUSH_ARGS[@]}" --watch --stop-file "${HF_STOP_FILE}" \
+        > >(tee -a "${LOG_DIR}/hf_push.log") 2>&1 &
+    HF_WATCH_PID=$!
+    echo "[hf] watching train logs/models -> ${BORD_HF_LOG_REPO} and ${BORD_HF_MODEL_REPO} (pid ${HF_WATCH_PID})"
+}
+
+stop_hf_watch() {
+    if [ -n "${HF_WATCH_PID}" ]; then
+        touch "${HF_STOP_FILE}"
+        wait "${HF_WATCH_PID}" || true
+        HF_WATCH_PID=""
+    fi
+    hf_push_now || true
+}
+
 T0=$(date +%s)
 stage() { echo; echo "==================== [$(date '+%F %T') | +$(( $(date +%s) - T0 ))s] $* ===================="; }
 
@@ -194,11 +251,13 @@ sync_small_results() {
             [ -f "${sf}" ] && cp -f "${sf}" "${RUN_RESULTS_DIR}/eval_summary/$(basename "${sf}")" || true
         done
     fi
+    hf_push_now || true
 }
 
 on_exit() {
     local code=$?
     sync_small_results || true
+    stop_hf_watch || true
     echo
     if [ "${code}" != "0" ]; then
         echo "=== FAILED/STOPPED (exit ${code}) after $(( $(date +%s) - T0 ))s ==="
@@ -208,6 +267,7 @@ on_exit() {
 }
 trap on_exit EXIT
 trap 'exit 143' TERM INT
+start_hf_watch
 
 launch_finetune() {
     local log=$1
