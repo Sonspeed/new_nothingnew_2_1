@@ -1,0 +1,47 @@
+[
+  {
+    "run": "B_bord_main_k3_r128_fullvocab_g0p5_mu0p5",
+    "base": null,
+    "exp_mean": null,
+    "exp_best": null,
+    "subspace_sum": null,
+    "ties": null,
+    "final_avg": 19.62,
+    "final_per_bench": [
+      23.37,
+      11.71,
+      14.32,
+      23.51,
+      25.19
+    ],
+    "delta_p2_vs_merge": null,
+    "p2_sgo_mean": 0.064776,
+    "p2_max_thr": 0.1,
+    "p2_fkl_delta": -1.3224,
+    "b_ortho": 0.007474,
+    "pythagoras": 1.412342,
+    "q_rest": 0.068329,
+    "verdicts": [
+      {
+        "check": "Theorem 4.3 (Anti-Tail Bound)",
+        "status": "WARN",
+        "detail": "q_rest_mean=0.0683 vs p_rest=0.0019; q_rest_max=0.1014 vs bound=0.0019; rkl_expert_gap=0.1036"
+      },
+      {
+        "check": "Theorem 4.1 & Prop 4.5 (Mode Splitting)",
+        "status": "PASS",
+        "detail": "jsd=0.11689, entropy_gain=0.11689, gamma=0.500"
+      },
+      {
+        "check": "Theorem 4.6 (Bi-Orthogonal Merge)",
+        "status": "PASS",
+        "detail": "a_ortho=0.00156, b_ortho=0.00747, pythagoras_ratio=1.4123 (ideal ~1.0), svd_rank_retention=0.4667"
+      },
+      {
+        "check": "Phase-2 Optimization & SGO Health",
+        "status": "PASS",
+        "detail": "fkl_delta=-1.3224, sgo_mean=0.065, max_thr=0.10, student_H_end=1.4007"
+      }
+    ]
+  }
+]
