@@ -1,0 +1,11 @@
+[bord_select] Candidate validation scores [val rougeL (higher=better)]:
+  expert0                27.4736  [best-expert]
+  expert1                27.3866
+  expert2                27.1813
+  merged_sum_0p8         14.9992
+  merged_sum_1p0         11.2129
+  merged_sum_invK        27.7759  [best-sum lam*=0.3333, <- P2 INIT]
+  merged_sum_invSqrtK    24.7289
+  merged_ties            27.2330
+[bord_select] P2 anchor (group_mix): group_mix_P1 (/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785)
+[bord_select] dev_summary: {'experts_mean': 27.3472, 'experts_best': 27.4736, 'experts_spread': 0.2923, 'best_sum_score': 27.7759, 'delta_best_sum_vs_mean_expert': 0.4287, 'delta_best_sum_vs_ties': 0.5429}

@@ -1,0 +1,246 @@
+using world size: 1
+NCCL version 2.30.7+cuda13.3
+arguments:
+  model_path ................... /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK
+  ckpt_name .................... gpt2-base
+  model_type ................... gpt2
+  teacher_model_type ........... None
+  n_gpu ........................ 1
+  n_nodes ...................... 1
+  teacher_model_path ........... None
+  teacher_ckpt_name ............ None
+  teacher_model_fp16 ........... False
+  model_parallel ............... False
+  model_parallel_size .......... None
+  no_value ..................... False
+  dropout_path_rate ............ None
+  fp32 ......................... False
+  type ......................... bord-val
+  do_train ..................... False
+  do_valid ..................... False
+  do_eval ...................... True
+  base_path .................... /workspace/new_nothingnew_2_1/BORD
+  load ......................... None
+  save ......................... /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK
+  log_interval ................. 10
+  mid_log_num .................. 4
+  save_interval ................ 1000
+  eval_interval ................ 1000
+  local_rank ................... 0
+  save_additional_suffix ....... 
+  save_rollout ................. False
+  eb_sample_times .............. 3
+  data_dir ..................... /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2
+  processed_data_dir ........... None
+  force_process ................ False
+  force_process_demo ........... False
+  data_process_workers ......... -1
+  train_num .................... -1
+  train_ratio .................. 1
+  dev_num ...................... 1000
+  dev_ratio .................... 1
+  gen_num ...................... -1
+  data_names ................... None
+  prompt_type .................. None
+  num_workers .................. 2
+  max_prompt_length ............ 256
+  min_prompt_length ............ 128
+  json_data .................... False
+  bin_data ..................... False
+  txt_data ..................... False
+  prompt_data_dir .............. None
+  lm_data_dir .................. None
+  eval_ppl ..................... False
+  eval_rw ...................... False
+  eval_gen ..................... True
+  only_prompt .................. False
+  batch_size ................... 32
+  eval_batch_size .............. 64
+  clip_grad .................... 1.0
+  total_iters .................. None
+  train_iters_per_epoch ........ -1
+  max_length ................... 512
+  seed ......................... 10
+  seed_order ................... 42
+  seed_data .................... 42
+  seed_ppo ..................... 42
+  seed_lm ...................... 7
+  epochs ....................... None
+  training_epochs .............. 10000
+  gradient_accumulation_steps .. 1
+  gradient_checkpointing ....... False
+  attn_dtype ................... None
+  lr ........................... None
+  lr_min ....................... 1e-07
+  weight_decay ................. 0.01
+  loss_scale ................... 65536
+  kd_ratio ..................... None
+  warmup_iters ................. 0
+  warmup_ratio ................. 0.0
+  lr_decay_iters ............... None
+  lr_decay_style ............... noam
+  scheduler_name ............... constant_trm
+  student_temp ................. 1.0
+  reward_scaling ............... None
+  cliprange_reward ............. 1
+  ppo_epochs ................... None
+  num_rollouts ................. 256
+  num_rollouts_per_device ...... None
+  cliprange .................... 0.2
+  chunk_size ................... None
+  gamma ........................ 0.95
+  length_norm .................. False
+  single_step_reg .............. False
+  teacher_mixed_alpha .......... None
+  lm_coef ...................... 1
+  skew_alpha ................... 0.1
+  student_gen .................. False
+  gen_top_p .................... 1.0
+  gen_num_beams ................ 2
+  mixed_alpha .................. 0.5
+  loss_eps ..................... 0.1
+  init_threshold ............... 0.0
+  capacity ..................... 1000
+  replay_ratio ................. decreasing
+  top_k ........................ 0
+  top_p ........................ 1.0
+  do_sample .................... True
+  no_repeat_ngram_size ......... 6
+  repetition_penalty ........... None
+  num_beams .................... 1
+  temperature .................. 1.0
+  peft ......................... None
+  peft_lora_r .................. 16
+  peft_lora_alpha .............. 64
+  peft_lora_dropout ............ 0.1
+  peft_name .................... None
+  peft_path .................... None
+  teacher_peft_name ............ None
+  teacher_peft_path ............ None
+  deepspeed .................... True
+  deepspeed_config ............. /workspace/new_nothingnew_2_1/BORD/configs/deepspeed/ds_config_zero1_bf16.json
+  deepscale .................... False
+  deepscale_config ............. None
+  ab_alpha ..................... 0.5
+  ab_beta ...................... 0.5
+  amid_div_name ................ fkl
+  amid_div_order ............... pr
+  amid_alpha ................... 0.5
+  amid_lam ..................... 0.5
+  wd_cost_type ................. cos
+  wd_cost_emb .................. teacher
+  wd_cost_dim .................. 8
+  wd_cost_dir .................. cost_matrix
+  wd_block_size ................ 1024
+  wd_epsilon ................... 0.001
+  wd_max_iter .................. 10
+  wd_tol ....................... 1e-06
+  wd_sinkhorn_chunk ............ 1024
+  wd_lambda .................... 100.0
+  os_vdkl ...................... False
+  os_num_branches .............. 3
+  os_top_m ..................... 64
+  os_lora_rank ................. 16
+  os_lora_alpha ................ 16.0
+  os_init_scale ................ 0.02
+  os_sinkhorn_eps .............. 0.05
+  os_sinkhorn_iters ............ 5
+  os_lambda_local .............. 0.5
+  os_mu_ortho .................. 0.1
+  os_eta_sem ................... 0.05
+  os_sgo_mode .................. random_branch
+  os_eval_mode ................. all
+  hf_repo ...................... None
+  hf_private ................... False
+  estimate_epochs .............. None
+  estimate_dev_num ............. None
+  os_block ..................... False
+  os_freeze_base ............... False
+  os_block_layers .............. last4
+  os_block_targets ............. mlp.c_fc,mlp.c_proj
+  os_lora_dropout .............. 0.05
+  os_teacher_temp .............. 1.0
+  os_chunk_tokens .............. 32
+  expert_model_path ............ None
+  expert_rkl_coef .............. 0.5
+  expert_rkl_schedule .......... linear
+  expert_temp .................. 1.0
+  bord_gamma_max ............... 0.5
+  bord_gamma_warmup_ratio ...... 0.1
+  bord_vocab_mode .............. top64_rest
+  bord_jsd_scope ............... top64
+  bord_ortho_mode .............. bi
+  bord_p2_anchor ............... group_mix
+  resume ....................... False
+  resume_dir ................... None
+  tqdm ......................... False
+  rank ......................... 0
+  world_size ................... 1
+Probing Dataset
+Probing end. Max data state 1, total length 1000
+1000
+Num LM instances: 1000
+`torch_dtype` is deprecated! Use `dtype` instead!
+ > number of parameters: 124439808
+Model load time: 0.20962190628051758s
+begin bf16_optimizer
+MA 0.24 GB         Max_MA 0.32 GB         CA 0.33 GB         Max_CA 0 GB 
+CPU Virtual Memory:  used = 262.99 GB, percent = 13.1%
+end bf16_ optimizer
+MA 0.24 GB         Max_MA 0.24 GB         CA 0.33 GB         Max_CA 0 GB 
+CPU Virtual Memory:  used = 262.99 GB, percent = 13.1%
+Model mem
+ |===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 0            |        cudaMalloc retries: 0         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      | 255340 KiB | 255340 KiB | 498393 KiB | 243052 KiB |
+|       from large pool | 242809 KiB | 242809 KiB | 485619 KiB | 242809 KiB |
+|       from small pool |  12531 KiB |  12531 KiB |  12774 KiB |    243 KiB |
+|---------------------------------------------------------------------------|
+| Active memory         | 255340 KiB | 255340 KiB | 498393 KiB | 243052 KiB |
+|       from large pool | 242809 KiB | 242809 KiB | 485619 KiB | 242809 KiB |
+|       from small pool |  12531 KiB |  12531 KiB |  12774 KiB |    243 KiB |
+|---------------------------------------------------------------------------|
+| Requested memory      | 255334 KiB | 255334 KiB | 498381 KiB | 243046 KiB |
+|       from large pool | 242809 KiB | 242809 KiB | 485619 KiB | 242809 KiB |
+|       from small pool |  12525 KiB |  12525 KiB |  12762 KiB |    237 KiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   | 342016 KiB | 342016 KiB | 342016 KiB |      0 B   |
+|       from large pool | 327680 KiB | 327680 KiB | 327680 KiB |      0 B   |
+|       from small pool |  14336 KiB |  14336 KiB |  14336 KiB |      0 B   |
+|---------------------------------------------------------------------------|
+| Non-releasable memory |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Allocations           |     172    |     172    |     332    |     160    |
+|       from large pool |      50    |      50    |     100    |      50    |
+|       from small pool |     122    |     122    |     232    |     110    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     172    |     172    |     332    |     160    |
+|       from large pool |      50    |      50    |     100    |      50    |
+|       from small pool |     122    |     122    |     232    |     110    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+dp size 1
+Evaluating:   0%|          | 0/16 [00:00<?, ?it/s]`generation_config` default values have been modified to match model-specific defaults: {'bos_token_id': 50256}. If this is not desired, please set these values explicitly.
+Evaluating:   6%|▋         | 1/16 [00:04<01:00,  4.06s/it]Evaluating:  12%|█▎        | 2/16 [00:07<00:51,  3.65s/it]Evaluating:  19%|█▉        | 3/16 [00:10<00:45,  3.51s/it]Evaluating:  25%|██▌       | 4/16 [00:14<00:41,  3.45s/it]Evaluating:  31%|███▏      | 5/16 [00:17<00:37,  3.42s/it]Evaluating:  38%|███▊      | 6/16 [00:20<00:33,  3.40s/it]Evaluating:  44%|████▍     | 7/16 [00:24<00:30,  3.38s/it]Evaluating:  50%|█████     | 8/16 [00:27<00:26,  3.37s/it]Evaluating:  56%|█████▋    | 9/16 [00:30<00:23,  3.37s/it]Evaluating:  62%|██████▎   | 10/16 [00:34<00:20,  3.37s/it]Evaluating:  69%|██████▉   | 11/16 [00:37<00:17,  3.45s/it]Evaluating:  75%|███████▌  | 12/16 [00:41<00:13,  3.42s/it]Evaluating:  81%|████████▏ | 13/16 [00:44<00:10,  3.40s/it]Evaluating:  88%|████████▊ | 14/16 [00:47<00:06,  3.39s/it]Evaluating:  94%|█████████▍| 15/16 [00:51<00:03,  3.38s/it]Evaluating: 100%|██████████| 16/16 [00:54<00:00,  3.35s/it]Evaluating: 100%|██████████| 16/16 [00:54<00:00,  3.42s/it]
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/eval/0
+test | avg_loss: 3.75 | {'exact_match': 3.3, 'rougeL': 24.7289}
+eval wall time: 57s (56.6s) over 16 batches, 1000 examples

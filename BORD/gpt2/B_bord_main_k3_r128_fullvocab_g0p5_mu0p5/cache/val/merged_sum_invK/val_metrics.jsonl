@@ -1,0 +1,1 @@
+{"split": "test", "epoch": 0, "step_tag": null, "avg_loss": 4.076171875, "adaptive_threshold": null, "metrics": {"exact_match": 3.6, "rougeL": 27.7759}}
