@@ -600,8 +600,18 @@ PY
     sync_small_results
 fi
 
+# STOP_AFTER_P1=1: stop after Phase 1 -> bridge -> dev validation, evaluate the Phase-1 candidates
+# (Base + Experts + best Subspace Sum + TIES) on the full benchmark suite, push, and skip Phase 2.
+# Re-running later without it resumes at Phase 2 and reuses every cached Phase-1 eval.
+P1_ONLY=0
+if [ "${STOP_AFTER_P1:-0}" = "1" ] && [ "${SKIP_PHASE1}" != "1" ]; then
+    P1_ONLY=1
+fi
+
 # ------------------------------------------------------------------ 4. phase 2 (full-param refinement anchored to Q_bar_P1)
-if [ ! -f "${P2_DIR}/.done" ]; then
+if [ "${P1_ONLY}" = "1" ]; then
+    stage "4/6 phase 2 SKIPPED (STOP_AFTER_P1=1; P2 init would be ${P2_MODEL##*/})"
+elif [ ! -f "${P2_DIR}/.done" ]; then
     stage "4/6 phase 2: full-param refinement from ${P2_MODEL##*/} (anchor=${P2_ANCHOR}, beta=${RKL_BETA}, lr=${LR_P2})"
     build_common_args "${LR_P2}" "${MICRO_BS_P2}" "${GRAD_ACC_P2}" "${WARMUP_RATIO_P2}"
     P2_ANCHOR_ARGS=(--bord-p2-anchor "${P2_ANCHOR}" --expert-rkl-coef "${RKL_BETA}"
@@ -621,9 +631,12 @@ else
 fi
 sync_small_results
 
-P2_BEST=$(python tools/find_best_ckpt.py "${P2_DIR}" --metric "${VAL_METRIC}")
+P2_BEST=""
 BEST_MODEL_EXPORT="${SAVED_MODEL_DIR}/best"
-if [ ! -f "${BEST_MODEL_EXPORT}/.saved_step_${P2_BEST}" ]; then
+if [ "${P1_ONLY}" != "1" ]; then
+    P2_BEST=$(python tools/find_best_ckpt.py "${P2_DIR}" --metric "${VAL_METRIC}")
+fi
+if [ "${P1_ONLY}" != "1" ] && [ ! -f "${BEST_MODEL_EXPORT}/.saved_step_${P2_BEST}" ]; then
     stage "export best phase-2 model (step ${P2_BEST}) -> ${BEST_MODEL_EXPORT}"
     rm -rf "${BEST_MODEL_EXPORT}"
     mkdir -p "${BEST_MODEL_EXPORT}"
@@ -693,7 +706,9 @@ else:
             fi
         fi
     fi
-    eval_gpt2_candidate "Phase-2 Final (${RUN_TAG})" "${P2_DIR}/${P2_BEST}" "${REL}/phase2/${P2_BEST}"
+    if [ "${P1_ONLY}" != "1" ]; then
+        eval_gpt2_candidate "Phase-2 Final (${RUN_TAG})" "${P2_DIR}/${P2_BEST}" "${REL}/phase2/${P2_BEST}"
+    fi
 
     stage "6/6 unified BORD report & Theorem 1-5 Verification Dashboard (GPT-2 vs WASD)"
     REPORT_EXTRA=()
@@ -744,7 +759,9 @@ elif [ "${EVAL_SUITE}" = "code_pass1" ]; then
             CODE_RUN_ARGS+=(--run "Phase-1 Merged (TIES)=${CACHE}/merged_ties")
         fi
     fi
-    CODE_RUN_ARGS+=(--run "Phase-2 Final (${RUN_TAG})=${BEST_MODEL_EXPORT}")
+    if [ "${P1_ONLY}" != "1" ]; then
+        CODE_RUN_ARGS+=(--run "Phase-2 Final (${RUN_TAG})=${BEST_MODEL_EXPORT}")
+    fi
 
     CODE_EVAL_PY="python"
     if [ "${EVAL_BACKEND:-auto}" != "hf" ]; then
@@ -794,6 +811,9 @@ fi
 
 sync_small_results
 echo
+if [ "${P1_ONLY}" = "1" ]; then
+    echo "PHASE-1 ONLY DONE (STOP_AFTER_P1=1, Phase 2 not run) - $(( $(date +%s) - T0 ))s"
+fi
 echo "ALL DONE - $(( $(date +%s) - T0 ))s"
 echo "report:           ${RUN_RESULTS_DIR}/report.md"
 echo "analysis metrics: ${RUN_RESULTS_DIR}/analysis_metrics.json"

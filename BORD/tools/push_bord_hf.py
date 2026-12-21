@@ -418,6 +418,9 @@ def main():
         _ensure_repo(api, args.model_repo, "model", args.private)
 
     if not args.watch:
+        # One-shot pushes run at stage milestones right after sync_small_results copied the files;
+        # nothing is being written concurrently, so do not skip freshly copied files.
+        args.min_age_sec = 0.0
         _push_all(args, api)
         return 0
 
