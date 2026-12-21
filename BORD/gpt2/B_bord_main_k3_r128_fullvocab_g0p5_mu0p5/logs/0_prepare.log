@@ -1,0 +1,30 @@
+[verify] OK      teacher model            /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/teacher-gpt2-1.5B/config.json
+[verify] OK      dolly train bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.bin
+[verify] OK      dolly train idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.idx
+[verify] OK      dolly valid bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.bin
+[verify] OK      dolly valid idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.idx
+[verify] OK      dolly valid jsonl        /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid.jsonl
+[verify] OK      eval dolly               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/dolly/valid.jsonl
+[verify] OK      eval self-inst           /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/self-inst/valid.jsonl
+[verify] OK      eval vicuna              /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/vicuna/valid.jsonl
+[verify] OK      eval sinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/sinst/11_/valid.jsonl
+[verify] OK      eval uinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/uinst/11_/valid.jsonl
+[verify] OK      init student model       /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M/config.json
+[verify] OK      openwebtext train bin    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.bin
+[verify] OK      openwebtext train idx    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.idx
+[verify] all offline assets ready for protocol B
+[verify] OK      teacher model            /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/teacher-gpt2-1.5B/config.json
+[verify] OK      dolly train bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.bin
+[verify] OK      dolly train idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.idx
+[verify] OK      dolly valid bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.bin
+[verify] OK      dolly valid idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.idx
+[verify] OK      dolly valid jsonl        /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid.jsonl
+[verify] OK      eval dolly               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/dolly/valid.jsonl
+[verify] OK      eval self-inst           /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/self-inst/valid.jsonl
+[verify] OK      eval vicuna              /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/vicuna/valid.jsonl
+[verify] OK      eval sinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/sinst/11_/valid.jsonl
+[verify] OK      eval uinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/uinst/11_/valid.jsonl
+[verify] OK      init student model       /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M/config.json
+[verify] OK      openwebtext train bin    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.bin
+[verify] OK      openwebtext train idx    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.idx
+[verify] all offline assets ready for protocol B

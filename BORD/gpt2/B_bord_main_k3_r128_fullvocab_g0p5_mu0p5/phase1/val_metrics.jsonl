@@ -1,0 +1,7 @@
+{"split": "dev", "epoch": 0, "step_tag": 0, "avg_loss": 2.649951472878456, "adaptive_threshold": 0.0, "metrics": {"exact_match": 3.0, "rougeL": 21.6857, "best_expert": 1, "experts_rougeL": [21.4208, 21.6857, 20.7982]}}
+{"split": "dev", "epoch": 0, "step_tag": 0, "avg_loss": 2.649951472878456, "adaptive_threshold": 0.0, "metrics": {"exact_match": 3.0, "rougeL": 21.6857, "best_expert": 1, "experts_rougeL": [21.4208, 21.6857, 20.7982]}}
+{"split": "dev", "epoch": 0, "step_tag": 357, "avg_loss": 3.748708561062813, "adaptive_threshold": 0.0, "metrics": {"exact_match": 3.5, "rougeL": 26.7491, "best_expert": 0, "experts_rougeL": [26.7491, 26.142, 26.3126]}}
+{"split": "dev", "epoch": 1, "step_tag": 714, "avg_loss": 3.961554855108261, "adaptive_threshold": 0.1, "metrics": {"exact_match": 3.3, "rougeL": 26.6392, "best_expert": 2, "experts_rougeL": [26.4118, 26.4877, 26.6392]}}
+{"split": "dev", "epoch": 2, "step_tag": 1071, "avg_loss": 4.028133854269981, "adaptive_threshold": 0.2, "metrics": {"exact_match": 3.3, "rougeL": 27.124, "best_expert": 0, "experts_rougeL": [27.124, 26.9482, 26.6176]}}
+{"split": "dev", "epoch": 3, "step_tag": 1428, "avg_loss": 4.041214138269424, "adaptive_threshold": 0.2, "metrics": {"exact_match": 3.4, "rougeL": 27.3965, "best_expert": 1, "experts_rougeL": [27.2279, 27.3965, 26.8107]}}
+{"split": "dev", "epoch": 4, "step_tag": 1785, "avg_loss": 4.056151047348976, "adaptive_threshold": 0.2, "metrics": {"exact_match": 3.8, "rougeL": 27.4826, "best_expert": 0, "experts_rougeL": [27.4826, 27.3817, 27.2345]}}

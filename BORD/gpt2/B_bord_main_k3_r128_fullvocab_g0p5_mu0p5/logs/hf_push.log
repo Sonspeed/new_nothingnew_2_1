@@ -1,0 +1,1295 @@
+[hf] watching logs=/dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5 models=/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5 every 90s -> sonspeed/bord-results / sonspeed/bord-gpt2
+[hf] pushed logs=0 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+[hf] pushed logs=5 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] pushed logs=1 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert2.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert1.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert0.jsonl
+[hf] pushed logs=7 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/jobs/job_bord_gpt2_20261221_133026.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_133026.log
+[hf] pushed logs=2 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] pushed logs=3 models=0 dry_run=0
+[hf] watching logs=/dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5 models=/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5 every 90s -> sonspeed/bord-results / sonspeed/bord-gpt2
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert2.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert1.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert0.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] pushed logs=16 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] pushed logs=1 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert2.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert1.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert0.jsonl
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] pushed logs=7 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=5 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=5 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] pushed logs=3 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/generation_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/tokenizer.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/merges.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/vocab.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/special_tokens_map.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/357/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357/tokenizer_config.json
+[hf] model sonspeed/bord-gpt2:B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357 <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/357
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...se1/357/pytorch_model.bin:   0%|          |  605kB /  249MB            [A[A
+
+  ...se1/357/pytorch_model.bin:   0%|          |  605kB /  249MB            [A[AProcessing Files (0 / 2)      :   0%|          |  605kB /  362MB, 56.8kB/s  
+New Data Upload               :   0%|          |  605kB /  201MB, 56.8kB/s  [A
+
+
+  ...5/phase1/357/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[A
+
+  ...se1/357/pytorch_model.bin:   0%|          |  605kB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   0%|          | 1.79MB /  362MB,  166kB/s  
+New Data Upload               :   1%|          | 1.79MB /  201MB,  166kB/s  [A
+
+  ...se1/357/pytorch_model.bin:   0%|          | 1.21MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   1%|          | 2.39MB /  362MB,  218kB/s  
+New Data Upload               :   1%|          | 2.39MB /  201MB,  218kB/s  [A
+
+  ...se1/357/pytorch_model.bin:   2%|▏         | 5.44MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   2%|▏         | 6.62MB /  362MB,  603kB/s  
+New Data Upload               :   3%|▎         | 6.62MB /  201MB,  603kB/s  [A
+
+  ...se1/357/pytorch_model.bin:   2%|▏         | 5.44MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:   4%|▍         | 4.72MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   3%|▎         | 10.2MB /  362MB,  913kB/s  
+New Data Upload               :   5%|▌         | 10.2MB /  201MB,  913kB/s  [A
+
+  ...se1/357/pytorch_model.bin:   5%|▍         | 12.1MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:   6%|▋         | 7.09MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   5%|▌         | 19.2MB /  362MB, 1.71MB/s  
+New Data Upload               :  10%|▉         | 19.2MB /  201MB, 1.71MB/s  [A
+
+  ...se1/357/pytorch_model.bin:   5%|▍         | 12.1MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:   9%|▉         | 10.6MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   6%|▋         | 22.7MB /  362MB, 2.00MB/s  
+New Data Upload               :  11%|█▏        | 22.7MB /  201MB, 2.00MB/s  [A
+
+  ...se1/357/pytorch_model.bin:   5%|▌         | 12.7MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  16%|█▌        | 17.7MB /  113MB            [A[A[AProcessing Files (0 / 2)      :   8%|▊         | 30.4MB /  362MB, 2.64MB/s  
+New Data Upload               :  15%|█▌        | 30.4MB /  201MB, 2.64MB/s  [A
+
+  ...se1/357/pytorch_model.bin:   8%|▊         | 20.0MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  19%|█▉        | 21.3MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  11%|█▏        | 41.2MB /  362MB, 3.55MB/s  
+New Data Upload               :  20%|██        | 41.2MB /  201MB, 3.55MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  10%|▉         | 24.8MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  22%|██▏       | 24.8MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  14%|█▎        | 49.6MB /  362MB, 4.14MB/s  
+New Data Upload               :  25%|██▍       | 49.6MB /  201MB, 4.14MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  10%|▉         | 24.8MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  26%|██▌       | 29.5MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  15%|█▍        | 54.3MB /  362MB, 4.46MB/s  
+New Data Upload               :  27%|██▋       | 54.3MB /  201MB, 4.46MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  11%|█         | 27.8MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  30%|███       | 34.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  17%|█▋        | 62.1MB /  362MB, 5.05MB/s  
+New Data Upload               :  31%|███       | 62.1MB /  201MB, 5.05MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  12%|█▏        | 29.6MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  36%|███▋      | 41.3MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  20%|█▉        | 71.0MB /  362MB, 5.71MB/s  
+New Data Upload               :  35%|███▌      | 71.0MB /  201MB, 5.71MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  13%|█▎        | 32.1MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  42%|████▏     | 47.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  22%|██▏       | 79.3MB /  362MB, 6.31MB/s  
+New Data Upload               :  39%|███▉      | 79.3MB /  201MB, 6.31MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  15%|█▍        | 36.3MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  51%|█████     | 57.9MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  26%|██▌       | 94.2MB /  362MB, 7.46MB/s  
+New Data Upload               :  47%|████▋     | 94.2MB /  201MB, 7.46MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  15%|█▌        | 38.1MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  51%|█████     | 57.9MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  26%|██▋       | 96.0MB /  362MB, 7.46MB/s  
+New Data Upload               :  48%|████▊     | 96.0MB /  201MB, 7.46MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  17%|█▋        | 42.3MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  56%|█████▋    | 63.8MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  29%|██▉       |  106MB /  362MB, 8.17MB/s  
+New Data Upload               :  53%|█████▎    |  106MB /  201MB, 8.17MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  18%|█▊        | 44.2MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  31%|███       |  111MB /  362MB, 8.43MB/s  
+New Data Upload               :  55%|█████▌    |  111MB /  201MB, 8.43MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  18%|█▊        | 46.0MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  31%|███       |  113MB /  362MB, 8.40MB/s  
+New Data Upload               :  56%|█████▌    |  113MB /  201MB, 8.40MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  20%|██        | 50.2MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  32%|███▏      |  117MB /  362MB, 8.59MB/s  
+New Data Upload               :  58%|█████▊    |  117MB /  201MB, 8.59MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  23%|██▎       | 56.2MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  34%|███▍      |  123MB /  362MB, 8.91MB/s  
+New Data Upload               :  46%|████▌     |  123MB /  268MB, 8.91MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  25%|██▌       | 63.4MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  36%|███▌      |  130MB /  362MB, 9.33MB/s  
+New Data Upload               :  49%|████▊     |  130MB /  268MB, 9.33MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  26%|██▌       | 65.2MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  37%|███▋      |  132MB /  362MB, 9.29MB/s  
+New Data Upload               :  37%|███▋      |  132MB /  362MB, 9.29MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  29%|██▊       | 71.3MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  38%|███▊      |  138MB /  362MB, 9.60MB/s  
+New Data Upload               :  38%|███▊      |  138MB /  362MB, 9.60MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  30%|███       | 75.5MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  39%|███▉      |  143MB /  362MB, 9.75MB/s  
+New Data Upload               :  39%|███▉      |  143MB /  362MB, 9.75MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  33%|███▎      | 82.0MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  59%|█████▉    | 67.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  41%|████      |  149MB /  362MB, 10.1MB/s  
+New Data Upload               :  41%|████      |  149MB /  362MB, 10.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  34%|███▎      | 83.8MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  60%|██████    | 68.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  42%|████▏     |  152MB /  362MB, 10.1MB/s  
+New Data Upload               :  42%|████▏     |  152MB /  362MB, 10.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  34%|███▍      | 85.6MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  60%|██████    | 68.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  42%|████▏     |  154MB /  362MB, 10.1MB/s  
+New Data Upload               :  42%|████▏     |  154MB /  362MB, 10.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  37%|███▋      | 92.2MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  60%|██████    | 68.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  44%|████▍     |  160MB /  362MB, 10.4MB/s  
+New Data Upload               :  44%|████▍     |  160MB /  362MB, 10.4MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  39%|███▊      | 96.4MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  60%|██████    | 68.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  45%|████▌     |  165MB /  362MB, 10.5MB/s  
+New Data Upload               :  45%|████▌     |  165MB /  362MB, 10.5MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  41%|████▏     |  103MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  60%|██████    | 68.2MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  47%|████▋     |  171MB /  362MB, 10.9MB/s  
+New Data Upload               :  47%|████▋     |  171MB /  362MB, 10.9MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  44%|████▍     |  109MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  61%|██████▏   | 69.4MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  49%|████▉     |  178MB /  362MB, 11.2MB/s  
+New Data Upload               :  49%|████▉     |  178MB /  362MB, 11.2MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  47%|████▋     |  118MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  61%|██████▏   | 69.4MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  52%|█████▏    |  187MB /  362MB, 11.7MB/s  
+New Data Upload               :  52%|█████▏    |  187MB /  362MB, 11.7MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  50%|█████     |  125MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  62%|██████▏   | 70.6MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  54%|█████▍    |  195MB /  362MB, 12.1MB/s  
+New Data Upload               :  54%|█████▍    |  195MB /  362MB, 12.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  52%|█████▏    |  129MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  68%|██████▊   | 76.5MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  57%|█████▋    |  205MB /  362MB, 12.7MB/s  
+New Data Upload               :  57%|█████▋    |  205MB /  362MB, 12.7MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  55%|█████▍    |  136MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  71%|███████   | 80.0MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  60%|█████▉    |  216MB /  362MB, 13.3MB/s  
+New Data Upload               :  60%|█████▉    |  216MB /  362MB, 13.3MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  57%|█████▋    |  142MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  75%|███████▍  | 84.7MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  63%|██████▎   |  227MB /  362MB, 13.9MB/s  
+New Data Upload               :  63%|██████▎   |  227MB /  362MB, 13.9MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  59%|█████▉    |  146MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  78%|███████▊  | 88.3MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  65%|██████▍   |  235MB /  362MB, 14.2MB/s  
+New Data Upload               :  65%|██████▍   |  235MB /  362MB, 14.2MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  63%|██████▎   |  158MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  81%|████████  | 91.8MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  69%|██████▉   |  250MB /  362MB, 15.1MB/s  
+New Data Upload               :  69%|██████▉   |  250MB /  362MB, 15.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  66%|██████▌   |  164MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  86%|████████▋ | 97.7MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  72%|███████▏  |  262MB /  362MB, 15.5MB/s  
+New Data Upload               :  72%|███████▏  |  262MB /  362MB, 15.5MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  69%|██████▉   |  172MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  89%|████████▉ |  101MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  76%|███████▌  |  273MB /  362MB, 16.1MB/s  
+New Data Upload               :  76%|███████▌  |  273MB /  362MB, 16.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  71%|███████   |  176MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt:  96%|█████████▌|  108MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  78%|███████▊  |  284MB /  362MB, 16.6MB/s  
+New Data Upload               :  78%|███████▊  |  284MB /  362MB, 16.6MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  74%|███████▍  |  184MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  82%|████████▏ |  297MB /  362MB, 17.3MB/s  
+New Data Upload               :  82%|████████▏ |  297MB /  362MB, 17.3MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  76%|███████▋  |  190MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  84%|████████▍ |  303MB /  362MB, 17.5MB/s  
+New Data Upload               :  84%|████████▍ |  303MB /  362MB, 17.5MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  79%|███████▊  |  196MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  85%|████████▌ |  309MB /  362MB, 17.6MB/s  
+New Data Upload               :  85%|████████▌ |  309MB /  362MB, 17.6MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  82%|████████▏ |  203MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  87%|████████▋ |  317MB /  362MB, 17.8MB/s  
+New Data Upload               :  87%|████████▋ |  317MB /  362MB, 17.8MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  83%|████████▎ |  206MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (0 / 2)      :  88%|████████▊ |  319MB /  362MB, 17.7MB/s  
+New Data Upload               :  88%|████████▊ |  319MB /  362MB, 17.7MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  84%|████████▍ |  210MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  89%|████████▉ |  323MB /  362MB, 17.7MB/s  
+New Data Upload               :  89%|████████▉ |  323MB /  362MB, 17.7MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  86%|████████▋ |  215MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  91%|█████████ |  328MB /  362MB, 17.7MB/s  
+New Data Upload               :  91%|█████████ |  328MB /  362MB, 17.7MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  88%|████████▊ |  218MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  92%|█████████▏|  332MB /  362MB, 17.6MB/s  
+New Data Upload               :  92%|█████████▏|  332MB /  362MB, 17.6MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  89%|████████▉ |  222MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  93%|█████████▎|  335MB /  362MB, 17.6MB/s  
+New Data Upload               :  93%|█████████▎|  335MB /  362MB, 17.6MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  91%|█████████▏|  227MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  94%|█████████▍|  341MB /  362MB, 17.6MB/s  
+New Data Upload               :  94%|█████████▍|  341MB /  362MB, 17.6MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  92%|█████████▏|  228MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  94%|█████████▍|  341MB /  362MB, 17.4MB/s  
+New Data Upload               :  94%|█████████▍|  341MB /  362MB, 17.4MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  93%|█████████▎|  232MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  95%|█████████▌|  345MB /  362MB, 17.3MB/s  
+New Data Upload               :  95%|█████████▌|  345MB /  362MB, 17.3MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  94%|█████████▎|  233MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  96%|█████████▌|  346MB /  362MB, 17.1MB/s  
+New Data Upload               :  96%|█████████▌|  346MB /  362MB, 17.1MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  94%|█████████▍|  235MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  96%|█████████▌|  348MB /  362MB, 16.9MB/s  
+New Data Upload               :  96%|█████████▌|  348MB /  362MB, 16.9MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  96%|█████████▌|  240MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  97%|█████████▋|  353MB /  362MB, 16.9MB/s  
+New Data Upload               :  97%|█████████▋|  353MB /  362MB, 16.9MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  97%|█████████▋|  241MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  98%|█████████▊|  354MB /  362MB, 16.7MB/s  
+New Data Upload               :  98%|█████████▊|  354MB /  362MB, 16.7MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  97%|█████████▋|  243MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  98%|█████████▊|  356MB /  362MB, 16.5MB/s  
+New Data Upload               :  98%|█████████▊|  356MB /  362MB, 16.5MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  99%|█████████▉|  246MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  99%|█████████▉|  359MB /  362MB, 16.5MB/s  
+New Data Upload               :  99%|█████████▉|  359MB /  362MB, 16.5MB/s  [A
+
+  ...se1/357/pytorch_model.bin:  99%|█████████▉|  247MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      : 100%|█████████▉|  361MB /  362MB, 16.3MB/s  
+New Data Upload               : 100%|█████████▉|  361MB /  362MB, 16.3MB/s  [A
+
+  ...se1/357/pytorch_model.bin: 100%|█████████▉|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      : 100%|█████████▉|  362MB /  362MB, 15.8MB/s  
+New Data Upload               : 100%|█████████▉|  362MB /  362MB, 15.8MB/s  [A
+
+  ...se1/357/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 14.1MB/s  
+New Data Upload               : 100%|██████████|  362MB /  362MB, 14.1MB/s  [AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 14.1MB/s  
+New Data Upload               : 100%|██████████|  362MB /  362MB, 14.1MB/s  
+  ...se1/357/pytorch_model.bin: 100%|██████████|  249MB /  249MB            
+  ...5/phase1/357/bord_lora.pt: 100%|██████████|  113MB /  113MB            
+[hf] pushed logs=11 models=1 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] pushed logs=1 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/357/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/357/answers_expert2.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/357/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/357/answers_expert1.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/357/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/357/answers_expert0.jsonl
+[hf] pushed logs=7 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] pushed logs=2 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] pushed logs=2 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/jobs/job_bord_gpt2_20261221_135100.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_135100.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293944-06d133e557fb901e200aa422;26cd62d0-ceb3-41b6-8c61-44eed40495bc)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] pushed logs=1 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/jobs/job_bord_gpt2_20261221_135100.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_135100.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=5 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/generation_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/tokenizer.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/merges.txt
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293acf-63cf1612116c4d61251dbd3f;6f4781a3-1872-4666-bf0d-ad74387e105e)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/merges.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/vocab.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293b2d-3fc04d566828b1fc5813fc2e;c308ca79-875b-4f3b-9e29-17d0a64a6355)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293b8b-6e8d57d927918d06046a25b1;189aa57f-e00d-4aa3-8ec2-21dd7ad7b23b)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293be8-435fc02b0f0d5c714b8b9fe9;9e9e695b-de1c-4a04-9585-6646fc485c3b)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293c43-4198bb855948bb03655dee2f;1566afbe-d7e8-4230-9ad7-ebdba73e8dc3)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293c9d-124961aa74f7e1880e9c3b33;9fcb7b3b-290d-4974-97b5-1c6f6d7d6e96)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293cf8-2382f70a4eb819f148e50f5c;f957abd3-d27e-457e-a4a4-0812451c53cc)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293d52-2671f5cb352e48fd47973b2c;e4e5dc18-9597-4c4f-a7f0-555873fd154e)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293dac-12ec26b27add71ae7db1eebb;3835b10a-0c2c-4894-87fc-1bd574892fc3)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293e07-2f4fe11a61f4bca63e88d475;d70cc17a-c7a6-490f-9aa7-3fa87cc656c2)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/vocab.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/special_tokens_map.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/714/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714/tokenizer_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/714/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/714/answers_expert2.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/714/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/714/answers_expert1.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/714/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/714/answers_expert0.jsonl
+[hf] model sonspeed/bord-gpt2:B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714 <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/714
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...se1/714/pytorch_model.bin:  67%|██████▋   |  168MB /  249MB            [A[A
+
+  ...se1/714/pytorch_model.bin:  67%|██████▋   |  168MB /  249MB            [A[AProcessing Files (0 / 2)      :  46%|████▋     |  168MB /  362MB,   ???B/s  
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[AProcessing Files (1 / 2)      :  69%|██████▊   |  249MB /  362MB,   ???B/s  
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:   2%|▏         | 2.35MB /  113MB            [A[A[A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:   2%|▏         | 2.35MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  69%|██████▉   |  251MB /  362MB, 21.2MB/s  
+New Data Upload               :   2%|▏         | 2.35MB /  113MB,  222kB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:   3%|▎         | 3.52MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  70%|██████▉   |  252MB /  362MB, 20.8MB/s  
+New Data Upload               :   3%|▎         | 3.52MB /  113MB,  326kB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:   5%|▌         | 5.87MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  70%|███████   |  255MB /  362MB, 20.5MB/s  
+New Data Upload               :   5%|▌         | 5.87MB /  113MB,  538kB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  13%|█▎        | 15.3MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  73%|███████▎  |  264MB /  362MB, 20.9MB/s  
+New Data Upload               :  13%|█▎        | 15.3MB /  113MB, 1.40MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  21%|██        | 23.5MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  75%|███████▌  |  272MB /  362MB, 21.2MB/s  
+New Data Upload               :  21%|██        | 23.5MB /  113MB, 2.12MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  32%|███▏      | 36.4MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  79%|███████▉  |  285MB /  362MB, 21.9MB/s  
+New Data Upload               :  32%|███▏      | 36.4MB /  113MB, 3.25MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  38%|███▊      | 43.4MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  81%|████████  |  292MB /  362MB, 22.0MB/s  
+New Data Upload               :  38%|███▊      | 43.4MB /  113MB, 3.82MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  45%|████▍     | 50.5MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  83%|████████▎ |  299MB /  362MB, 22.2MB/s  
+New Data Upload               :  45%|████▍     | 50.5MB /  113MB, 4.37MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  51%|█████     | 57.5MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  85%|████████▍ |  306MB /  362MB, 22.3MB/s  
+New Data Upload               :  51%|█████     | 57.5MB /  113MB, 4.91MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  58%|█████▊    | 65.7MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  87%|████████▋ |  315MB /  362MB, 22.5MB/s  
+New Data Upload               :  58%|█████▊    | 65.7MB /  113MB, 5.53MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  65%|██████▌   | 73.9MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  89%|████████▉ |  323MB /  362MB, 22.8MB/s  
+New Data Upload               :  65%|██████▌   | 73.9MB /  113MB, 6.14MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  75%|███████▍  | 84.5MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  92%|█████████▏|  333MB /  362MB, 23.2MB/s  
+New Data Upload               :  75%|███████▍  | 84.5MB /  113MB, 6.94MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  91%|█████████ |  103MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  97%|█████████▋|  351MB /  362MB, 24.3MB/s  
+New Data Upload               :  91%|█████████ |  103MB /  113MB, 8.38MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  95%|█████████▍|  107MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  98%|█████████▊|  356MB /  362MB, 24.2MB/s  
+New Data Upload               :  95%|█████████▍|  107MB /  113MB, 8.61MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt:  98%|█████████▊|  111MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  99%|█████████▉|  360MB /  362MB, 23.9MB/s  
+New Data Upload               :  98%|█████████▊|  111MB /  113MB, 8.73MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      : 100%|█████████▉|  362MB /  362MB, 23.6MB/s  
+New Data Upload               : 100%|█████████▉|  113MB /  113MB, 8.76MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      : 100%|█████████▉|  362MB /  362MB, 22.1MB/s  
+New Data Upload               : 100%|█████████▉|  113MB /  113MB, 8.20MB/s  [A
+
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...5/phase1/714/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 21.2MB/s  
+New Data Upload               : 100%|██████████|  113MB /  113MB, 7.86MB/s  [AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 21.2MB/s  
+New Data Upload               : 100%|██████████|  113MB /  113MB, 7.86MB/s  
+  ...se1/714/pytorch_model.bin: 100%|██████████|  249MB /  249MB            
+  ...5/phase1/714/bord_lora.pt: 100%|██████████|  113MB /  113MB            
+[hf] pushed logs=11 models=1 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293ed3-1f3a0dec214865f431f61c10;2a98efe8-2d8f-406e-8792-efc2c0dc4759)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293f2f-62e124896da2c01e78fe2dda;650330a9-4be7-4ce4-9f67-0b2b3859c0fe)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b293f8d-6a17f8db31991dcd413cd82e;bd28f0ef-fd88-4af6-8826-fd918cd88298)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/generation_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/config.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b2940ae-5ee4ebe115d4548d25fb0c77;0066aa5b-4314-468e-96be-262300afab6c)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/tokenizer.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/merges.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/vocab.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/special_tokens_map.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b29410f-4e3d401a4cbe926a29988fc5;971e6a3b-df31-4a81-b1c9-6b39c70647a8)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b29416c-39a1fba36dc5fcf4435fcf8e;9ef93b0d-e7de-41c7-b5f0-aaa2776e319c)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b2941d7-35a55de2351a58eb4ce855bc;8fcc9b74-f416-4b4f-8f23-ef07210deb4b)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/special_tokens_map.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1071/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071/tokenizer_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1071/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1071/answers_expert2.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294235-1e686bc550b8771178d7244c;17f88f33-9e69-4353-9e5b-04ef257fa8af)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1071/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1071/answers_expert2.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294293-77f402af03cf33307df9441c;4c5f6922-e22c-4388-aff3-ecd390d2f3ba)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1071/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1071/answers_expert2.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b2942f2-29fbc9d65974030d000f8ee9;cb5039f9-98a6-4481-a159-1ada04e9a92b)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1071/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1071/answers_expert2.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1071/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1071/answers_expert1.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1071/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1071/answers_expert0.jsonl
+[hf] model sonspeed/bord-gpt2:B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071 <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1071
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...e1/1071/pytorch_model.bin:  61%|██████    |  152MB /  249MB            [A[A
+
+  ...e1/1071/pytorch_model.bin:  61%|██████    |  152MB /  249MB            [A[AProcessing Files (0 / 2)      :  42%|████▏     |  152MB /  362MB,   ???B/s  
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[AProcessing Files (1 / 2)      :  69%|██████▊   |  249MB /  362MB,   ???B/s  
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  69%|██████▉   |  250MB /  362MB, 21.1MB/s  
+New Data Upload               :   1%|          | 1.18MB /  113MB,  111kB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:   2%|▏         | 2.35MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  69%|██████▉   |  251MB /  362MB, 20.7MB/s  
+New Data Upload               :   2%|▏         | 2.35MB /  113MB,  219kB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:   3%|▎         | 3.53MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  70%|██████▉   |  252MB /  362MB, 20.3MB/s  
+New Data Upload               :   3%|▎         | 3.53MB /  113MB,  323kB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:   4%|▍         | 4.71MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  70%|███████   |  254MB /  362MB, 20.0MB/s  
+New Data Upload               :   4%|▍         | 4.71MB /  113MB,  425kB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  12%|█▏        | 14.1MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  73%|███████▎  |  263MB /  362MB, 20.4MB/s  
+New Data Upload               :  12%|█▏        | 14.1MB /  113MB, 1.28MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  17%|█▋        | 18.8MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  74%|███████▍  |  268MB /  362MB, 20.3MB/s  
+New Data Upload               :  17%|█▋        | 18.8MB /  113MB, 1.68MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  27%|██▋       | 30.6MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  77%|███████▋  |  280MB /  362MB, 20.9MB/s  
+New Data Upload               :  27%|██▋       | 30.6MB /  113MB, 2.72MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  33%|███▎      | 37.6MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  79%|███████▉  |  287MB /  362MB, 21.1MB/s  
+New Data Upload               :  33%|███▎      | 37.6MB /  113MB, 3.29MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  45%|████▍     | 50.6MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  83%|████████▎ |  300MB /  362MB, 21.8MB/s  
+New Data Upload               :  45%|████▍     | 50.6MB /  113MB, 4.39MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  51%|█████     | 57.6MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  85%|████████▍ |  307MB /  362MB, 21.9MB/s  
+New Data Upload               :  51%|█████     | 57.6MB /  113MB, 4.92MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  61%|██████▏   | 69.4MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  88%|████████▊ |  318MB /  362MB, 22.5MB/s  
+New Data Upload               :  61%|██████▏   | 69.4MB /  113MB, 5.86MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  66%|██████▋   | 75.3MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  90%|████████▉ |  324MB /  362MB, 22.5MB/s  
+New Data Upload               :  66%|██████▋   | 75.3MB /  113MB, 6.25MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  72%|███████▏  | 81.5MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  91%|█████████ |  330MB /  362MB, 22.6MB/s  
+New Data Upload               :  72%|███████▏  | 81.5MB /  113MB, 6.66MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  76%|███████▌  | 86.2MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  93%|█████████▎|  335MB /  362MB, 22.5MB/s  
+New Data Upload               :  76%|███████▌  | 86.2MB /  113MB, 6.93MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  82%|████████▏ | 93.3MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  94%|█████████▍|  342MB /  362MB, 22.6MB/s  
+New Data Upload               :  82%|████████▏ | 93.3MB /  113MB, 7.40MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  87%|████████▋ | 98.0MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  96%|█████████▌|  347MB /  362MB, 22.5MB/s  
+New Data Upload               :  87%|████████▋ | 98.0MB /  113MB, 7.64MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  93%|█████████▎|  105MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  98%|█████████▊|  354MB /  362MB, 22.7MB/s  
+New Data Upload               :  93%|█████████▎|  105MB /  113MB, 8.09MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt:  97%|█████████▋|  110MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  99%|█████████▉|  359MB /  362MB, 22.6MB/s  
+New Data Upload               :  97%|█████████▋|  110MB /  113MB, 8.32MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      : 100%|█████████▉|  362MB /  362MB, 22.4MB/s  
+New Data Upload               : 100%|█████████▉|  113MB /  113MB, 8.44MB/s  [A
+
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1071/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 20.5MB/s  
+New Data Upload               : 100%|██████████|  113MB /  113MB, 7.74MB/s  [AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 20.5MB/s  
+New Data Upload               : 100%|██████████|  113MB /  113MB, 7.74MB/s  
+  ...e1/1071/pytorch_model.bin: 100%|██████████|  249MB /  249MB            
+  .../phase1/1071/bord_lora.pt: 100%|██████████|  113MB /  113MB            
+[hf] pushed logs=4 models=1 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] pushed logs=2 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/jobs/job_bord_gpt2_20261221_135100.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_135100.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] pushed logs=3 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/generation_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/tokenizer.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/merges.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/vocab.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/special_tokens_map.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/tokenizer_config.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294661-79ce175b59513e2d1fdf0011;d2227692-ac37-43f2-95aa-b9be5f5eb59b)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1428/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428/tokenizer_config.json
+[hf] model sonspeed/bord-gpt2:B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428 <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1428
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...e1/1428/pytorch_model.bin:  77%|███████▋  |  192MB /  249MB            [A[A
+
+  ...e1/1428/pytorch_model.bin:  77%|███████▋  |  192MB /  249MB            [A[AProcessing Files (0 / 2)      :  53%|█████▎    |  192MB /  362MB,   ???B/s  
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[AProcessing Files (1 / 2)      :  69%|██████▊   |  249MB /  362MB,   ???B/s  
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:   1%|          | 1.18MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  69%|██████▉   |  250MB /  362MB, 21.0MB/s  
+New Data Upload               :   1%|          | 1.18MB /  113MB,  111kB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:   2%|▏         | 2.35MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  69%|██████▉   |  251MB /  362MB, 20.6MB/s  
+New Data Upload               :   2%|▏         | 2.35MB /  113MB,  219kB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:   4%|▍         | 4.71MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  70%|███████   |  254MB /  362MB, 19.9MB/s  
+New Data Upload               :   4%|▍         | 4.71MB /  113MB,  427kB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:   7%|▋         | 8.24MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  71%|███████   |  257MB /  362MB, 19.8MB/s  
+New Data Upload               :   7%|▋         | 8.24MB /  113MB,  742kB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  20%|█▉        | 22.4MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  75%|███████▍  |  271MB /  362MB, 20.6MB/s  
+New Data Upload               :  20%|█▉        | 22.4MB /  113MB, 2.02MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  25%|██▍       | 28.2MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  77%|███████▋  |  277MB /  362MB, 20.7MB/s  
+New Data Upload               :  25%|██▍       | 28.2MB /  113MB, 2.51MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  28%|██▊       | 31.8MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  78%|███████▊  |  281MB /  362MB, 20.5MB/s  
+New Data Upload               :  28%|██▊       | 31.8MB /  113MB, 2.77MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  43%|████▎     | 48.3MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  82%|████████▏ |  297MB /  362MB, 21.6MB/s  
+New Data Upload               :  43%|████▎     | 48.3MB /  113MB, 4.19MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  49%|████▉     | 55.3MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  84%|████████▍ |  304MB /  362MB, 21.7MB/s  
+New Data Upload               :  49%|████▉     | 55.3MB /  113MB, 4.73MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  58%|█████▊    | 65.9MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  87%|████████▋ |  315MB /  362MB, 22.2MB/s  
+New Data Upload               :  58%|█████▊    | 65.9MB /  113MB, 5.57MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  71%|███████   | 80.0MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  91%|█████████ |  329MB /  362MB, 22.4MB/s  
+New Data Upload               :  71%|███████   | 80.0MB /  113MB, 6.57MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  74%|███████▍  | 83.9MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  92%|█████████▏|  333MB /  362MB, 22.3MB/s  
+New Data Upload               :  74%|███████▍  | 83.9MB /  113MB, 6.77MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  78%|███████▊  | 88.6MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  93%|█████████▎|  338MB /  362MB, 22.2MB/s  
+New Data Upload               :  78%|███████▊  | 88.6MB /  113MB, 7.03MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  83%|████████▎ | 94.5MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  95%|█████████▍|  343MB /  362MB, 22.2MB/s  
+New Data Upload               :  83%|████████▎ | 94.5MB /  113MB, 7.39MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  89%|████████▊ |  100MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  96%|█████████▋|  349MB /  362MB, 21.8MB/s  
+New Data Upload               :  89%|████████▊ |  100MB /  113MB, 7.58MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt:  94%|█████████▍|  106MB /  113MB            [A[A[AProcessing Files (1 / 2)      :  98%|█████████▊|  355MB /  362MB, 21.8MB/s  
+New Data Upload               :  94%|█████████▍|  106MB /  113MB, 7.92MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt: 100%|█████████▉|  113MB /  113MB            [A[A[AProcessing Files (1 / 2)      : 100%|█████████▉|  362MB /  362MB, 21.5MB/s  
+New Data Upload               : 100%|█████████▉|  113MB /  113MB, 8.19MB/s  [A
+
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  .../phase1/1428/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 18.9MB/s  
+New Data Upload               : 100%|██████████|  113MB /  113MB, 7.21MB/s  [AProcessing Files (2 / 2)      : 100%|██████████|  362MB /  362MB, 18.9MB/s  
+New Data Upload               : 100%|██████████|  113MB /  113MB, 7.21MB/s  
+  ...e1/1428/pytorch_model.bin: 100%|██████████|  249MB /  249MB            
+  .../phase1/1428/bord_lora.pt: 100%|██████████|  113MB /  113MB            
+[hf] pushed logs=2 models=1 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1428/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1428/answers_expert2.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294728-72b53e19536564171b70d266;348e3940-823d-47c7-8842-bf5e5b2a25b7)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294783-09dc28e82b84f0b00d3a163b;1ce3689d-b404-445d-b25c-486675c1aeee)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1428/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1428/answers_expert2.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b2947e3-029b3f227f5eff146b6587c2;a3bb3f71-c92a-45b3-9be9-5e4272c68db5)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b29483e-7b8de01e5862676f6f0b94cf;f482ec52-2286-45ef-bf8a-16aa0b185493)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1428/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1428/answers_expert2.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1428/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1428/answers_expert1.jsonl
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b29489e-289fc0ed63729d2c3c08d6f4;6d4f2aa3-7cb5-474d-8831-41f222836c57)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1428/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1428/answers_expert1.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/1428/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/1428/answers_expert0.jsonl
+[hf] pushed logs=6 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b29495d-2a8a3788368208215d1e1d9f;27eddd97-80aa-4c67-a0a4-ac14dc0d2304)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294a20-34a4b56b6a7d329851186852;0a5fc300-c203-4c59-a07a-c6cb9a6f43bb)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294a7b-34de378e28bf4b4765d04118;b8b22c4e-d86d-424b-91c6-77ac94447670)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294ad5-43c3458162b9daf304cf6442;010e0ecf-1f41-4156-96a1-23b1685c6e28)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294b30-6b7649476b891d0f61760e12;a73a633d-f563-4573-850b-abd8d7d6c4ad)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294b8a-0cc1d4846479fb8025cc2d41;ab23271f-cf09-4993-97af-4e3b2fb49b56)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294be4-1b57a5e555c9f3ed39b075bb;37010bf8-7c9a-4afc-9efa-95fafe2a002b)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294c40-4b033f8116097ae42760e3f5;5dba459d-61cc-4e29-8a26-c68e7cf383d1)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/2_merge.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/2_merge.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294ca5-77e02f12659422ef4bc0b3e6;b624c1c6-aeb9-482c-b1c0-d19c3d1fe39e)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/generation_config.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294d05-1562ef632ddbfaf562f7bca8;6533d42f-0bad-4025-b990-7e8e6d774aed)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/generation_config.json
+[hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294d61-78dc0ba0185b870c51c6b20f;1c401b46-e037-4f0f-a118-50e588f92a8e)
+
+You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.

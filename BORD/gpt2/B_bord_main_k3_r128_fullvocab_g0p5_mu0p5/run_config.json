@@ -1,0 +1,49 @@
+{
+  "run_name": "bord_main_k3_r128_fullvocab_g0p5_mu0p5",
+  "run_tag": "B_bord_main_k3_r128_fullvocab_g0p5_mu0p5",
+  "rel": "0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5",
+  "preset": "gpt2_0.1b.env",
+  "family": "gpt2",
+  "protocol": "B",
+  "git_rev": "38a40bb",
+  "gpus": 1,
+  "seed": 10,
+  "batch": 32,
+  "skip_phase1": false,
+  "reuse_p1_run": "",
+  "phase1": {
+    "freeze_base": true,
+    "K": 3,
+    "rank": 128,
+    "alpha": 128.0,
+    "dropout": 0.05,
+    "init_scale": 0.01,
+    "layers": "half",
+    "targets": "attn.c_attn,attn.c_proj,mlp.c_fc,mlp.c_proj",
+    "vocab_mode": "full_vocab",
+    "top_m": 64,
+    "jsd_scope": "full",
+    "gamma_max": 0.5,
+    "gamma_warmup_ratio": 0.1,
+    "ortho_mode": "bi",
+    "mu_ortho": 0.5,
+    "lr": 0.0003,
+    "epochs": 5
+  },
+  "bridge": {
+    "sum_lambdas": "inv_k,inv_sqrt_k,0.8,1.0",
+    "include_ties": true,
+    "ties_density": 0.5,
+    "ties_lambda": 0.8,
+    "p2_init": "best_merge",
+    "p2_anchor": "group_mix"
+  },
+  "phase2": {
+    "lr": 5e-05,
+    "epochs": 20,
+    "rkl_beta": 0.5,
+    "rkl_schedule": "linear",
+    "expert_temp": 1.0,
+    "student_temp": 1.0
+  }
+}
