@@ -1,0 +1,3293 @@
+=== BORD GPT-2 FULL job start: 2026-12-21 18:29:01 ===
+ROOT=/workspace/new_nothingnew_2_1/BORD | ASSETS_DIR=/dev/shm/aiskylimit_new_nothingnew_2/os_vdkl | BASE_DIR=/dev/shm/aiskylimit_new_nothingnew_2/bord | RESULTS_ROOT=/dev/shm/aiskylimit_new_nothingnew_2/bord_results
+GPU_IDS=0 (GPUS=1) | EVAL_ALL_CANDIDATES=0
+VLLM_WORKER_MULTIPROC_METHOD=spawn
+GPU 0: 40442 MiB free
+env: torch=2.14.1+cu132 cuda=13.2 transformers=4.57.6
+cuda kernel ok: NVIDIA A100-PCIE-40GB cap=(8, 0)
+
+>>> [0/1] Running BORD unit tests (tools/test_bord.py)
+[PASS] Test 1: Theorem 4.1 exact Mixture-RKL decomposition
+[PASS] Test 2: Theorem 4.3 exact rest bucket & anti-tail bounds (q_rest_bar=0.0200 <= 0.0200, q_rest_max=0.0200 <= 0.0202)
+[PASS] Test 3: Theorem 4.6 bi-orthogonal init, Pythagoras ratio=1.000000, rank=24==3*8
+[PASS] Test 4-6: End-to-end P1 (top64_rest + full_vocab/full-jsd), exact fold, Subspace Sum, P2 (3 anchors + strict grad flow + Prop 4.7 Jensen)
+[PASS] Test 7: GPT-2 K=3 r=128 bi-orthogonal geometry & Phase-2 adaptive SGO running-min trigger
+
+ALL BORD UNIT TESTS PASSED!
+
+>>> [1/1] MAIN BORD (Protocol B, Full-Vocab + Full JSD, K=3 r=128, Bi-Ortho mu=0.5, Q_bar_P1, P2 init = best of Sum/TIES)
+[hf] watching train logs/models -> sonspeed/bord-results and sonspeed/bord-gpt2 (pid 7525)
+BORD Unified Pipeline | preset=gpt2_0.1b.env | family=gpt2 | run=0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5
+ASSETS_DIR=/dev/shm/aiskylimit_new_nothingnew_2/os_vdkl | BASE_DIR=/dev/shm/aiskylimit_new_nothingnew_2/bord | RESULTS_ROOT=/dev/shm/aiskylimit_new_nothingnew_2/bord_results
+P1: freeze_base=1 | K=3 r=128 alpha=128 layers=half
+    vocab_mode=full_vocab (top_m=64, jsd_scope=full) | gamma_max=0.5 (warmup=0.10) | ortho=bi (mu=0.5)
+    batch=32 (1x16x2) | lr=3e-4 | epochs=5
+Bridge: Subspace Sum lambdas=inv_k,inv_sqrt_k,0.8,1.0 | include_ties=1 | init=ties | anchor=group_mix
+P2: full-param | batch=32 (1x16x2) | lr=5e-5 | epochs=20 | beta=0.5 (linear)
+Eval: suite=gpt2_5bench | all_candidates=0 | all_sums=0 | VLLM_WORKER_MULTIPROC_METHOD=spawn
+[hf] periodic watch disabled (BORD_HF_WATCH!=1): pushing once per stage milestone instead
+
+==================== [2026-12-21 18:35:05 | +1s] 0/6 verify offline assets & prepare data (gpt2) ====================
+[verify] OK      teacher model            /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/teacher-gpt2-1.5B/config.json
+[verify] OK      dolly train bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.bin
+[verify] OK      dolly train idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.idx
+[verify] OK      dolly valid bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.bin
+[verify] OK      dolly valid idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.idx
+[verify] OK      dolly valid jsonl        /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid.jsonl
+[verify] OK      eval dolly               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/dolly/valid.jsonl
+[verify] OK      eval self-inst           /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/self-inst/valid.jsonl
+[verify] OK      eval vicuna              /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/vicuna/valid.jsonl
+[verify] OK      eval sinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/sinst/11_/valid.jsonl
+[verify] OK      eval uinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/uinst/11_/valid.jsonl
+[verify] OK      init student model       /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M/config.json
+[verify] OK      openwebtext train bin    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.bin
+[verify] OK      openwebtext train idx    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.idx
+[verify] all offline assets ready for protocol B
+
+==================== [2026-12-21 18:35:05 | +1s] 1/6 phase 1 already finished ====================
+[hf] model sonspeed/bord-gpt2: 1 commit with 83 file(s) - BORD B_bord_main_k3_r128_fullvocab_g0p5_mu0p5: checkpoints @ 2026-12-21 18:35:05 UTC
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/bord_lora.pt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/bord_lora.pt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/pytorch_model.bin <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/pytorch_model.bin
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/bord_lora.pt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/bord_lora.pt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/pytorch_model.bin <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/pytorch_model.bin
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/time_estimate.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/vocab.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/generation_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/merges.txt
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/model.safetensors <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/model.safetensors
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/special_tokens_map.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/tokenizer.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/tokenizer_config.json
+[hf]   B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/vocab.json
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...1/final/pytorch_model.bin:  67%|██████▋   |  168MB /  249MB            [A[A
+
+
+  ...expert0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A
+
+
+
+  ...expert1/model.safetensors:  14%|█▎        | 67.8MB /  498MB            [A[A[A[A
+
+
+
+
+  ...ed_ties/model.safetensors:  23%|██▎       |  113MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...e1/1785/pytorch_model.bin:  51%|█████▏    |  128MB /  249MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...sum_1p0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A[A[A[A[A
+
+  ...1/final/pytorch_model.bin:  67%|██████▋   |  168MB /  249MB            [A[A
+
+
+  ...expert0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A
+
+
+
+  ...expert1/model.safetensors:  14%|█▎        | 67.8MB /  498MB            [A[A[A[A
+
+
+
+
+  ...ed_ties/model.safetensors:  23%|██▎       |  113MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...e1/1785/pytorch_model.bin:  51%|█████▏    |  128MB /  249MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...sum_1p0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A[A[A[A[AProcessing Files (0 / 12)     :  13%|█▎        |  590MB / 4.71GB, 56.1MB/s  
+
+
+
+
+
+
+
+  ...sum_0p8/model.safetensors:   6%|▋         | 32.0MB /  498MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt:  21%|██        | 24.0MB /  113MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt:  28%|██▊       | 32.0MB /  113MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  16%|█▌        | 80.0MB /  498MB            [A[A[A[A[A[A[A[A[A[A[A
+
+  ...1/final/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...expert0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A
+
+
+
+  ...expert1/model.safetensors:  14%|█▎        | 67.8MB /  498MB            [A[A[A[A
+
+
+
+
+  ...ed_ties/model.safetensors:  23%|██▎       |  113MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...e1/1785/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...sum_1p0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...sum_0p8/model.safetensors:   6%|▋         | 32.0MB /  498MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt:  21%|██        | 24.0MB /  113MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt:  28%|██▊       | 32.0MB /  113MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  16%|█▌        | 80.0MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (2 / 12)     :  20%|██        |  960MB / 4.71GB, 89.7MB/s  
+
+  ...1/final/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A
+
+
+  ...expert0/model.safetensors:  16%|█▌        | 80.6MB /  498MB            [A[A[A
+
+
+
+  ...expert1/model.safetensors:  14%|█▎        | 67.8MB /  498MB            [A[A[A[A
+
+
+
+
+  ...ed_ties/model.safetensors:  23%|██▎       |  113MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...e1/1785/pytorch_model.bin: 100%|██████████|  249MB /  249MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...sum_1p0/model.safetensors:  11%|█▏        | 56.6MB /  498MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  29%|██▉       |  147MB /  498MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  21%|██        |  307MB / 1.49GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  32%|███▏      | 1.50GB / 4.71GB,  138MB/s  
+
+  ...expert0/model.safetensors:  47%|████▋     |  234MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  17%|█▋        | 83.9MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  44%|████▎     |  218MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  41%|████      |  203MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  70%|██████▉   |  347MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  78%|███████▊  |  387MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  47%|████▋     |  235MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  42%|████▏     |  211MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  56%|█████▌    | 2.64GB / 4.71GB,  241MB/s  
+
+  ...expert0/model.safetensors:  86%|████████▌ |  426MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  54%|█████▍    |  268MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  82%|████████▏ |  410MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  78%|███████▊  |  387MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▌|  476MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▌|  476MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  86%|████████▌ |  427MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  81%|████████  |  403MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  85%|████████▍ | 4.00GB / 4.71GB,  362MB/s  
+
+  ...expert0/model.safetensors:  96%|█████████▌|  476MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  85%|████████▍ |  422MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  467MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  88%|████████▊ |  437MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  94%|█████████▍| 4.43GB / 4.71GB,  393MB/s  
+New Data Upload               :   0%|          |  665kB /  146MB, 61.2kB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▌|  476MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  85%|████████▌ |  424MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  468MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  88%|████████▊ |  438MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  94%|█████████▍| 4.44GB / 4.71GB,  368MB/s  
+New Data Upload               :   2%|▏         | 2.55MB /  146MB,  228kB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  86%|████████▌ |  428MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  468MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  88%|████████▊ |  439MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▍| 4.45GB / 4.71GB,  360MB/s  
+New Data Upload               :   4%|▍         | 6.54MB /  146MB,  582kB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▌|  477MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  86%|████████▌ |  428MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  468MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  88%|████████▊ |  440MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▍| 4.45GB / 4.71GB,  352MB/s  
+New Data Upload               :   5%|▍         | 7.09MB /  146MB,  618kB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  87%|████████▋ |  432MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  468MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  89%|████████▊ |  441MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▍| 4.46GB / 4.71GB,  345MB/s  
+New Data Upload               :   8%|▊         | 11.1MB /  146MB,  960kB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▌|  478MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  87%|████████▋ |  433MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  469MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  89%|████████▊ |  442MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▍| 4.47GB / 4.71GB,  338MB/s  
+New Data Upload               :   8%|▊         | 12.4MB /  146MB, 1.06MB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▌|  479MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  88%|████████▊ |  436MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  469MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  89%|████████▉ |  442MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  97%|█████████▋|  481MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  97%|█████████▋|  481MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  97%|█████████▋|  481MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  97%|█████████▋|  481MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▌| 4.47GB / 4.71GB,  331MB/s  
+New Data Upload               :  10%|█         | 15.1MB /  146MB, 1.27MB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▋|  479MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  88%|████████▊ |  438MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  469MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  89%|████████▉ |  443MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▌| 4.48GB / 4.71GB,  318MB/s  
+New Data Upload               :  12%|█▏        | 17.7MB /  146MB, 1.45MB/s  [A
+
+  ...expert0/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  88%|████████▊ |  440MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  469MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  89%|████████▉ |  444MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  95%|█████████▌| 4.49GB / 4.71GB,  311MB/s  
+New Data Upload               :  13%|█▎        | 19.7MB /  146MB, 1.59MB/s  [A
+
+  ...expert0/model.safetensors:  97%|█████████▋|  481MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  89%|████████▉ |  444MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  470MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  90%|████████▉ |  446MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  96%|█████████▌| 4.50GB / 4.71GB,  299MB/s  
+New Data Upload               :  16%|█▋        | 24.1MB /  146MB, 1.90MB/s  [A
+
+  ...expert0/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  90%|████████▉ |  446MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  470MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  90%|█████████ |  449MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  97%|█████████▋|  484MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  97%|█████████▋|  484MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  97%|█████████▋|  484MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  97%|█████████▋|  484MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  96%|█████████▌| 4.51GB / 4.71GB,  293MB/s  
+New Data Upload               :  20%|█▉        | 28.9MB /  146MB, 2.27MB/s  [A
+
+  ...expert0/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  90%|█████████ |  448MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  470MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  91%|█████████ |  452MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  97%|█████████▋|  485MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  97%|█████████▋|  485MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  97%|█████████▋|  485MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  97%|█████████▋|  485MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  96%|█████████▌| 4.52GB / 4.71GB,  288MB/s  
+New Data Upload               :  23%|██▎       | 33.8MB /  146MB, 2.64MB/s  [A
+
+  ...expert0/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  90%|█████████ |  450MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  470MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  91%|█████████ |  454MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  96%|█████████▌| 4.52GB / 4.71GB,  282MB/s  
+New Data Upload               :  26%|██▌       | 37.4MB /  146MB, 2.89MB/s  [A
+
+  ...expert0/model.safetensors:  97%|█████████▋|  484MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  90%|█████████ |  450MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  94%|█████████▍|  470MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  92%|█████████▏|  456MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  96%|█████████▌| 4.53GB / 4.71GB,  277MB/s  
+New Data Upload               :  28%|██▊       | 40.8MB /  146MB, 3.11MB/s  [A
+
+  ...expert0/model.safetensors:  97%|█████████▋|  485MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  92%|█████████▏|  456MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  471MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  92%|█████████▏|  458MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  97%|█████████▋| 4.54GB / 4.71GB,  272MB/s  
+New Data Upload               :  32%|███▏      | 46.7MB /  146MB, 3.55MB/s  [A
+
+  ...expert0/model.safetensors:  98%|█████████▊|  486MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  92%|█████████▏|  458MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  471MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  92%|█████████▏|  460MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  97%|█████████▋| 4.55GB / 4.71GB,  267MB/s  
+New Data Upload               :  34%|███▍      | 50.4MB /  146MB, 3.78MB/s  [A
+
+  ...expert0/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  92%|█████████▏|  460MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  471MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  93%|█████████▎|  464MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  97%|█████████▋| 4.56GB / 4.71GB,  262MB/s  
+New Data Upload               :  38%|███▊      | 55.7MB /  146MB, 4.15MB/s  [A
+
+  ...expert0/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  93%|█████████▎|  464MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  472MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  93%|█████████▎|  465MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  98%|█████████▊|  490MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  98%|█████████▊|  490MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  98%|█████████▊|  490MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  98%|█████████▊|  490MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  97%|█████████▋| 4.57GB / 4.71GB,  258MB/s  
+New Data Upload               :  41%|████      | 59.7MB /  146MB, 4.40MB/s  [A
+
+  ...expert0/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  94%|█████████▎|  466MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  472MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  94%|█████████▍|  467MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  97%|█████████▋| 4.58GB / 4.71GB,  253MB/s  
+New Data Upload               :  43%|████▎     | 63.3MB /  146MB, 4.61MB/s  [A
+
+  ...expert0/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  94%|█████████▍|  468MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  472MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  94%|█████████▍|  470MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  97%|█████████▋| 4.59GB / 4.71GB,  249MB/s  
+New Data Upload               :  46%|████▌     | 67.6MB /  146MB, 4.86MB/s  [A
+
+  ...expert0/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  95%|█████████▍|  472MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  473MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  98%|█████████▊| 4.60GB / 4.71GB,  245MB/s  
+New Data Upload               :  52%|█████▏    | 75.4MB /  146MB, 5.41MB/s  [A
+
+  ...expert0/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▍|  473MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  96%|█████████▌|  476MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  98%|█████████▊| 4.61GB / 4.71GB,  240MB/s  
+New Data Upload               :  54%|█████▍    | 79.1MB /  146MB, 5.60MB/s  [A
+
+  ...expert0/model.safetensors:  99%|█████████▉|  492MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  96%|█████████▌|  476MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  473MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  96%|█████████▌|  479MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  99%|█████████▉|  494MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  99%|█████████▉|  494MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  99%|█████████▉|  494MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  99%|█████████▉|  494MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  98%|█████████▊| 4.62GB / 4.71GB,  236MB/s  
+New Data Upload               :  57%|█████▋    | 83.3MB /  146MB, 5.83MB/s  [A
+
+  ...expert0/model.safetensors:  99%|█████████▉|  494MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  473MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  97%|█████████▋|  482MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  98%|█████████▊| 4.63GB / 4.71GB,  228MB/s  
+New Data Upload               :  62%|██████▏   | 90.0MB /  146MB, 6.14MB/s  [A
+
+  ...expert0/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  98%|█████████▊|  485MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▊| 4.64GB / 4.71GB,  224MB/s  
+New Data Upload               :  65%|██████▌   | 95.5MB /  146MB, 6.46MB/s  [A
+
+  ...expert0/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▊| 4.65GB / 4.71GB,  219MB/s  
+New Data Upload               :  66%|██████▋   | 97.1MB /  146MB, 6.46MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  495MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  98%|█████████▊|  485MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▉| 4.65GB / 4.71GB,  216MB/s  
+New Data Upload               :  68%|██████▊   | 99.8MB /  146MB, 6.55MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  98%|█████████▊|  488MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▉| 4.66GB / 4.71GB,  212MB/s  
+New Data Upload               :  72%|███████▏  |  106MB /  146MB, 6.90MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▉| 4.67GB / 4.71GB,  204MB/s  
+New Data Upload               :  74%|███████▍  |  108MB /  146MB, 6.80MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  98%|█████████▊|  489MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  95%|█████████▌|  474MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▉| 4.67GB / 4.71GB,  200MB/s  
+New Data Upload               :  75%|███████▌  |  110MB /  146MB, 6.84MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▉| 4.68GB / 4.71GB,  193MB/s  
+New Data Upload               :  82%|████████▏ |  121MB /  146MB, 7.40MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  96%|█████████▋|  480MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     :  99%|█████████▉| 4.68GB / 4.71GB,  189MB/s  
+New Data Upload               :  83%|████████▎ |  122MB /  146MB, 7.36MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  99%|█████████▉|  492MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (4 / 12)     : 100%|█████████▉| 4.69GB / 4.71GB,  186MB/s  
+New Data Upload               :  86%|████████▋ |  127MB /  146MB, 7.58MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  99%|█████████▉|  492MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  97%|█████████▋|  483MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (8 / 12)     : 100%|█████████▉| 4.69GB / 4.71GB,  182MB/s  
+New Data Upload               :  86%|████████▋ |  127MB /  146MB, 7.43MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  99%|█████████▉|  494MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  98%|█████████▊|  487MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (8 / 12)     : 100%|█████████▉| 4.69GB / 4.71GB,  179MB/s  
+New Data Upload               :  90%|████████▉ |  131MB /  146MB, 7.65MB/s  [A
+
+  ...expert0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  99%|█████████▊|  491MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (8 / 12)     : 100%|█████████▉| 4.70GB / 4.71GB,  173MB/s  
+New Data Upload               :  94%|█████████▎|  137MB /  146MB, 7.81MB/s  [A
+
+  ...expert0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors: 100%|█████████▉|  496MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  99%|█████████▉|  493MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (10 / 12)    : 100%|█████████▉| 4.70GB / 4.71GB,  170MB/s  
+New Data Upload               :  95%|█████████▌|  139MB /  146MB, 7.84MB/s  [A
+
+  ...expert0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors: 100%|█████████▉|  497MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors:  99%|█████████▉|  495MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (10 / 12)    : 100%|█████████▉| 4.70GB / 4.71GB,  163MB/s  
+New Data Upload               :  98%|█████████▊|  143MB /  146MB, 7.81MB/s  [A
+
+  ...expert0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors: 100%|█████████▉|  498MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (10 / 12)    : 100%|█████████▉| 4.71GB / 4.71GB,  160MB/s  
+New Data Upload               : 100%|█████████▉|  146MB /  146MB, 7.93MB/s  [A
+
+  ...expert0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A
+
+
+  ...expert1/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A
+
+
+
+  ...ed_ties/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A
+
+
+
+
+  ...sum_1p0/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A
+
+
+
+
+
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (12 / 12)    : 100%|██████████| 4.71GB / 4.71GB,  140MB/s  
+New Data Upload               : 100%|██████████|  146MB /  146MB, 6.92MB/s  [AProcessing Files (12 / 12)    : 100%|██████████| 4.71GB / 4.71GB,  140MB/s  
+New Data Upload               : 100%|██████████|  146MB /  146MB, 6.92MB/s  
+  ...expert0/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...expert1/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...ed_ties/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...sum_1p0/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...sum_0p8/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...phase1/final/bord_lora.pt: 100%|██████████|  113MB /  113MB            
+  .../phase1/1785/bord_lora.pt: 100%|██████████|  113MB /  113MB            
+  ...um_invK/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...nvSqrtK/model.safetensors: 100%|██████████|  498MB /  498MB            
+  ...expert2/model.safetensors: 100%|██████████|  498MB /  498MB            
+No files have been modified since last commit. Skipping to prevent empty commit.
+[hf] dataset sonspeed/bord-results: 1 commit with 154 file(s) - BORD B_bord_main_k3_r128_fullvocab_g0p5_mu0p5: logs & results @ 2026-12-21 18:35:05 UTC
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/selection.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/selection.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/manifest.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/manifest.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/phase1_step.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/phase1_step.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/bridge_diagnostics.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/bridge_diagnostics.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_select.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_select.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/2_merge.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/2_merge.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_expert0.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_expert0.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_expert1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_expert1.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_expert2.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_expert2.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_0p8.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_0p8.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_1p0.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_1p0.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_invK.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_invK.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_invSqrtK.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_sum_invSqrtK.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_ties.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/3_val_merged_ties.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl
+[hf]   gpt2/jobs/job_bord_gpt2_20261221_182901.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_182901.log
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/time_estimate.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/final/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/final/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/1785/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/bridge_diagnostics.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/bridge_diagnostics.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/manifest.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/manifest.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/phase1_step.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/phase1_step.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/selection.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/selection.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_ties/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invSqrtK/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_invK/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_1p0/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/merged_sum_0p8/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert2/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert1/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/tokenizer.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/tokenizer.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/merges.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/merges.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/special_tokens_map.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/special_tokens_map.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/vocab.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/vocab.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/generation_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/tokenizer_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/tokenizer_config.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert0/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert0/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert0/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert2/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert2/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert2/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_0p8/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_0p8/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_0p8/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_1p0/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_1p0/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_1p0/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invK/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invK/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invK/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invSqrtK/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invSqrtK/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invSqrtK/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_ties/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_ties/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_ties/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert0/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert1/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert2/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_0p8/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_1p0/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invK/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_sum_invSqrtK/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/eval/0/answers.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/merged_ties/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/eval/0/answers.jsonl
+[hf] pushed logs=154 model_dirs=10 dry_run=0

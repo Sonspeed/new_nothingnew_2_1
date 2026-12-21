@@ -1294,3 +1294,4 @@ You have exceeded the rate limit for repository commit creation (128 per hour). 
 
 You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
 [hf] periodic watch disabled (BORD_HF_WATCH!=1): pushing once per stage milestone instead
+[hf] periodic watch disabled (BORD_HF_WATCH!=1): pushing once per stage milestone instead
