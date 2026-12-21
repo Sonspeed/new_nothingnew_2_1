@@ -29256,3 +29256,7 @@ saved best model: /dev/shm/aiskylimit_new_nothingnew_2/bord/saved_models/B_bord_
 [hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl
 [hf]   gpt2/jobs/job_bord_gpt2_20261221_182901.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_182901.log
 [hf] pushed logs=35 model_dirs=0 dry_run=0
+[git] pushed 55 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
+[hf] dataset sonspeed/bord-results: 1 commit with 1 file(s) - BORD B_bord_main_k3_r128_fullvocab_g0p5_mu0p5: logs & results @ 2026-12-21 22:18:50 UTC
+[hf]   gpt2/jobs/job_bord_gpt2_20261221_182901.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_182901.log
+[hf] pushed logs=1 model_dirs=0 dry_run=0
