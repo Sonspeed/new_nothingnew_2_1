@@ -1,0 +1,48 @@
+=== BORD GPT-2 FULL job start: 2026-12-21 16:14:12 ===
+ROOT=/workspace/new_nothingnew_2_1/BORD | ASSETS_DIR=/dev/shm/aiskylimit_new_nothingnew_2/os_vdkl | BASE_DIR=/dev/shm/aiskylimit_new_nothingnew_2/bord | RESULTS_ROOT=/dev/shm/aiskylimit_new_nothingnew_2/bord_results
+GPU_IDS=0 (GPUS=1) | EVAL_ALL_CANDIDATES=1
+VLLM_WORKER_MULTIPROC_METHOD=spawn
+GPU 0: 40442 MiB free
+env: torch=2.14.1+cu132 cuda=13.2 transformers=4.57.6
+cuda kernel ok: NVIDIA A100-PCIE-40GB cap=(8, 0)
+
+>>> [0/1] Running BORD unit tests (tools/test_bord.py)
+[PASS] Test 1: Theorem 4.1 exact Mixture-RKL decomposition
+[PASS] Test 2: Theorem 4.3 exact rest bucket & anti-tail bounds (q_rest_bar=0.0200 <= 0.0200, q_rest_max=0.0200 <= 0.0202)
+[PASS] Test 3: Theorem 4.6 bi-orthogonal init, Pythagoras ratio=1.000000, rank=24==3*8
+[PASS] Test 4-6: End-to-end P1 (top64_rest + full_vocab/full-jsd), exact fold, Subspace Sum, P2 (3 anchors + strict grad flow + Prop 4.7 Jensen)
+[PASS] Test 7: GPT-2 K=3 r=128 bi-orthogonal geometry & Phase-2 adaptive SGO running-min trigger
+
+ALL BORD UNIT TESTS PASSED!
+
+>>> [1/1] MAIN BORD (Protocol B, Full-Vocab + Full JSD, K=3 r=128, Bi-Ortho mu=0.5, Q_bar_P1, P2 init = best of Sum/TIES)
+[hf] watching train logs/models -> sonspeed/bord-results and sonspeed/bord-gpt2 (pid 57329)
+BORD Unified Pipeline | preset=gpt2_0.1b.env | family=gpt2 | run=0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5
+ASSETS_DIR=/dev/shm/aiskylimit_new_nothingnew_2/os_vdkl | BASE_DIR=/dev/shm/aiskylimit_new_nothingnew_2/bord | RESULTS_ROOT=/dev/shm/aiskylimit_new_nothingnew_2/bord_results
+P1: freeze_base=1 | K=3 r=128 alpha=128 layers=half
+    vocab_mode=full_vocab (top_m=64, jsd_scope=full) | gamma_max=0.5 (warmup=0.10) | ortho=bi (mu=0.5)
+    batch=32 (1x16x2) | lr=3e-4 | epochs=5
+Bridge: Subspace Sum lambdas=inv_k,inv_sqrt_k,0.8,1.0 | include_ties=1 | init=best_merge | anchor=group_mix
+P2: full-param | batch=32 (1x16x2) | lr=5e-5 | epochs=20 | beta=0.5 (linear)
+Eval: suite=gpt2_5bench | all_candidates=1 | all_sums=0 | VLLM_WORKER_MULTIPROC_METHOD=spawn
+
+[hf] periodic watch disabled (BORD_HF_WATCH!=1): pushing once per stage milestone instead
+==================== [2026-12-21 16:19:30 | +0s] 0/6 verify offline assets & prepare data (gpt2) ====================
+[verify] OK      teacher model            /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/teacher-gpt2-1.5B/config.json
+[verify] OK      dolly train bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.bin
+[verify] OK      dolly train idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.idx
+[verify] OK      dolly valid bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.bin
+[verify] OK      dolly valid idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.idx
+[verify] OK      dolly valid jsonl        /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid.jsonl
+[verify] OK      eval dolly               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/dolly/valid.jsonl
+[verify] OK      eval self-inst           /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/self-inst/valid.jsonl
+[verify] OK      eval vicuna              /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/vicuna/valid.jsonl
+[verify] OK      eval sinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/sinst/11_/valid.jsonl
+[verify] OK      eval uinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/uinst/11_/valid.jsonl
+[verify] OK      init student model       /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M/config.json
+[verify] OK      openwebtext train bin    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.bin
+[verify] OK      openwebtext train idx    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.idx
+[verify] all offline assets ready for protocol B
+
+==================== [2026-12-21 16:19:30 | +0s] 1/6 phase 1 already finished ====================
+[hf] pushed logs=0 model_dirs=0 dry_run=0

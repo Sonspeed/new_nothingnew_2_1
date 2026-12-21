@@ -1293,3 +1293,4 @@ You have exceeded the rate limit for repository commit creation (128 per hour). 
 [hf] watch push failed: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/sonspeed/bord-results/commit/main (Request ID: Root=1-6b294d61-78dc0ba0185b870c51c6b20f;1c401b46-e037-4f0f-a118-50e588f92a8e)
 
 You have exceeded the rate limit for repository commit creation (128 per hour). You can retry this action in about 1 hour. To reduce the number of commits, you can upload entire folders at once using the Hub Python library: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-folder or for large folders: https://huggingface.co/docs/huggingface_hub/guides/upload#upload-a-large-folder. To increase your rate limit for this action, you can upgrade to a paid plan at https://huggingface.co/pricing.
+[hf] periodic watch disabled (BORD_HF_WATCH!=1): pushing once per stage milestone instead
