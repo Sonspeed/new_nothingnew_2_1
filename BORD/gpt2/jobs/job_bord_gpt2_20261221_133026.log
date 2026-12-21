@@ -1,0 +1,544 @@
+=== BORD GPT-2 FULL job start: 2026-12-21 13:30:26 ===
+ROOT=/workspace/new_nothingnew_2_1/BORD | ASSETS_DIR=/dev/shm/aiskylimit_new_nothingnew_2/os_vdkl | BASE_DIR=/dev/shm/aiskylimit_new_nothingnew_2/bord | RESULTS_ROOT=/dev/shm/aiskylimit_new_nothingnew_2/bord_results
+GPU_IDS=0 (GPUS=1) | RUN_ABLATIONS=1 | EVAL_ALL_CANDIDATES=1
+VLLM_WORKER_MULTIPROC_METHOD=spawn
+GPU 0: 40442 MiB free
+env: torch=2.14.1+cu132 cuda=13.2 transformers=4.57.6
+cuda kernel ok: NVIDIA A100-PCIE-40GB cap=(8, 0)
+
+>>> [0/9] Running BORD unit tests (tools/test_bord.py)
+[PASS] Test 1: Theorem 4.1 exact Mixture-RKL decomposition
+[PASS] Test 2: Theorem 4.3 exact rest bucket & anti-tail bounds (q_rest_bar=0.0200 <= 0.0200, q_rest_max=0.0200 <= 0.0202)
+[PASS] Test 3: Theorem 4.6 bi-orthogonal init, Pythagoras ratio=1.000000, rank=24==3*8
+[PASS] Test 4-6: End-to-end P1 (top64_rest + full_vocab/full-jsd), exact fold, Subspace Sum, P2 (3 anchors + strict grad flow + Prop 4.7 Jensen)
+[PASS] Test 7: GPT-2 K=3 r=128 bi-orthogonal geometry & Phase-2 adaptive SGO running-min trigger
+
+ALL BORD UNIT TESTS PASSED!
+
+>>> [1/9] MAIN BORD (Protocol B, Full-Vocab + Full JSD, K=3 r=128, Bi-Ortho mu=0.5, Q_bar_P1)
+[hf] watching train logs/models -> sonspeed/bord-results and sonspeed/bord-gpt2 (pid 5927)
+BORD Unified Pipeline | preset=gpt2_0.1b.env | family=gpt2 | run=0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5
+ASSETS_DIR=/dev/shm/aiskylimit_new_nothingnew_2/os_vdkl | BASE_DIR=/dev/shm/aiskylimit_new_nothingnew_2/bord | RESULTS_ROOT=/dev/shm/aiskylimit_new_nothingnew_2/bord_results
+P1: freeze_base=1 | K=3 r=128 alpha=128 layers=half
+    vocab_mode=full_vocab (top_m=64, jsd_scope=full) | gamma_max=0.5 (warmup=0.10) | ortho=bi (mu=0.5)
+    batch=32 (1x16x2) | lr=3e-4 | epochs=5
+Bridge: Subspace Sum lambdas=inv_k,inv_sqrt_k,0.8,1.0 | include_ties=1 | init=sum | anchor=group_mix
+P2: full-param | batch=32 (1x16x2) | lr=5e-5 | epochs=20 | beta=0.5 (linear)
+Eval: suite=gpt2_5bench | all_candidates=1 | all_sums=0 | VLLM_WORKER_MULTIPROC_METHOD=spawn
+
+==================== [2026-12-21 13:35:40 | +0s] 0/6 verify offline assets & prepare data (gpt2) ====================
+[verify] OK      teacher model            /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/teacher-gpt2-1.5B/config.json
+[verify] OK      dolly train bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.bin
+[verify] OK      dolly train idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/train_0.idx
+[verify] OK      dolly valid bin          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.bin
+[verify] OK      dolly valid idx          /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid_0.idx
+[verify] OK      dolly valid jsonl        /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2/valid.jsonl
+[verify] OK      eval dolly               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/dolly/valid.jsonl
+[verify] OK      eval self-inst           /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/self-inst/valid.jsonl
+[verify] OK      eval vicuna              /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/vicuna/valid.jsonl
+[verify] OK      eval sinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/sinst/11_/valid.jsonl
+[verify] OK      eval uinst               /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/data/uinst/11_/valid.jsonl
+[verify] OK      init student model       /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M/config.json
+[verify] OK      openwebtext train bin    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.bin
+[verify] OK      openwebtext train idx    /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M/train_0.idx
+[verify] all offline assets ready for protocol B
+
+==================== [2026-12-21 13:35:40 | +0s] 1/6 phase 1: BORD K=3 Bi-Orthogonal LoRA experts (vocab=full_vocab, gamma=0.5, mu=0.5) ====================
+[hf] watching logs=/dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5 models=/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5 every 90s -> sonspeed/bord-results / sonspeed/bord-gpt2
+[hf] pushed logs=0 models=0 dry_run=0
+using world size: 1
+NCCL version 2.30.7+cuda13.3
+arguments:
+  model_path ................... /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M
+  ckpt_name .................... gpt2-base
+  model_type ................... gpt2
+  teacher_model_type ........... None
+  n_gpu ........................ 1
+  n_nodes ...................... 1
+  teacher_model_path ........... /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/teacher-gpt2-1.5B
+  teacher_ckpt_name ............ xlarge-sft
+  teacher_model_fp16 ........... True
+  model_parallel ............... False
+  model_parallel_size .......... None
+  no_value ..................... False
+  dropout_path_rate ............ None
+  fp32 ......................... False
+  type ......................... adaptive-bord-p1
+  do_train ..................... True
+  do_valid ..................... True
+  do_eval ...................... False
+  base_path .................... /workspace/new_nothingnew_2_1/BORD
+  load ......................... None
+  save ......................... /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+  log_interval ................. 4
+  mid_log_num .................. -1
+  save_interval ................ -1
+  eval_interval ................ -1
+  local_rank ................... 0
+  save_additional_suffix ....... 
+  save_rollout ................. False
+  eb_sample_times .............. 3
+  data_dir ..................... /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/dolly/full/gpt2
+  processed_data_dir ........... None
+  force_process ................ False
+  force_process_demo ........... False
+  data_process_workers ......... -1
+  train_num .................... -1
+  train_ratio .................. 1
+  dev_num ...................... 1000
+  dev_ratio .................... 1
+  gen_num ...................... -1
+  data_names ................... None
+  prompt_type .................. None
+  num_workers .................. 4
+  max_prompt_length ............ 256
+  min_prompt_length ............ 128
+  json_data .................... False
+  bin_data ..................... False
+  txt_data ..................... False
+  prompt_data_dir .............. None
+  lm_data_dir .................. /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/processed_data/openwebtext/gpt2/512/10M
+  eval_ppl ..................... False
+  eval_rw ...................... False
+  eval_gen ..................... True
+  only_prompt .................. False
+  batch_size ................... 16
+  eval_batch_size .............. 64
+  clip_grad .................... 1.0
+  total_iters .................. None
+  train_iters_per_epoch ........ -1
+  max_length ................... 512
+  seed ......................... 10
+  seed_order ................... 42
+  seed_data .................... 42
+  seed_ppo ..................... 42
+  seed_lm ...................... 7
+  epochs ....................... 5
+  training_epochs .............. 10000
+  gradient_accumulation_steps .. 2
+  gradient_checkpointing ....... False
+  attn_dtype ................... None
+  lr ........................... 0.0003
+  lr_min ....................... 1e-07
+  weight_decay ................. 0.01
+  loss_scale ................... 65536
+  kd_ratio ..................... 1.0
+  warmup_iters ................. 0
+  warmup_ratio ................. 0.05
+  lr_decay_iters ............... None
+  lr_decay_style ............... cosine
+  scheduler_name ............... constant_trm
+  student_temp ................. 1.0
+  reward_scaling ............... None
+  cliprange_reward ............. 1
+  ppo_epochs ................... None
+  num_rollouts ................. 256
+  num_rollouts_per_device ...... None
+  cliprange .................... 0.2
+  chunk_size ................... None
+  gamma ........................ 0.95
+  length_norm .................. False
+  single_step_reg .............. False
+  teacher_mixed_alpha .......... None
+  lm_coef ...................... 1
+  skew_alpha ................... 0.1
+  student_gen .................. True
+  gen_top_p .................... 1.0
+  gen_num_beams ................ 1
+  mixed_alpha .................. 0.5
+  loss_eps ..................... 0.1
+  init_threshold ............... 0.0
+  capacity ..................... 1000
+  replay_ratio ................. decreasing
+  top_k ........................ 0
+  top_p ........................ 1.0
+  do_sample .................... True
+  no_repeat_ngram_size ......... 6
+  repetition_penalty ........... None
+  num_beams .................... 1
+  temperature .................. 1.0
+  peft ......................... None
+  peft_lora_r .................. 16
+  peft_lora_alpha .............. 64
+  peft_lora_dropout ............ 0.1
+  peft_name .................... None
+  peft_path .................... None
+  teacher_peft_name ............ None
+  teacher_peft_path ............ None
+  deepspeed .................... True
+  deepspeed_config ............. /workspace/new_nothingnew_2_1/BORD/configs/deepspeed/ds_config_zero1_bf16.json
+  deepscale .................... False
+  deepscale_config ............. None
+  ab_alpha ..................... 0.5
+  ab_beta ...................... 0.5
+  amid_div_name ................ fkl
+  amid_div_order ............... pr
+  amid_alpha ................... 0.5
+  amid_lam ..................... 0.5
+  wd_cost_type ................. cos
+  wd_cost_emb .................. teacher
+  wd_cost_dim .................. 8
+  wd_cost_dir .................. cost_matrix
+  wd_block_size ................ 1024
+  wd_epsilon ................... 0.001
+  wd_max_iter .................. 10
+  wd_tol ....................... 1e-06
+  wd_sinkhorn_chunk ............ 1024
+  wd_lambda .................... 100.0
+  os_vdkl ...................... False
+  os_num_branches .............. 3
+  os_top_m ..................... 64
+  os_lora_rank ................. 128
+  os_lora_alpha ................ 128.0
+  os_init_scale ................ 0.01
+  os_sinkhorn_eps .............. 0.05
+  os_sinkhorn_iters ............ 5
+  os_lambda_local .............. 0.5
+  os_mu_ortho .................. 0.5
+  os_eta_sem ................... 0.05
+  os_sgo_mode .................. random_branch
+  os_eval_mode ................. all
+  hf_repo ...................... None
+  hf_private ................... False
+  estimate_epochs .............. None
+  estimate_dev_num ............. None
+  os_block ..................... True
+  os_freeze_base ............... True
+  os_block_layers .............. half
+  os_block_targets ............. attn.c_attn,attn.c_proj,mlp.c_fc,mlp.c_proj
+  os_lora_dropout .............. 0.05
+  os_teacher_temp .............. 1.0
+  os_chunk_tokens .............. 32
+  expert_model_path ............ None
+  expert_rkl_coef .............. 0.5
+  expert_rkl_schedule .......... linear
+  expert_temp .................. 1.0
+  bord_gamma_max ............... 0.5
+  bord_gamma_warmup_ratio ...... 0.1
+  bord_vocab_mode .............. full_vocab
+  bord_jsd_scope ............... full
+  bord_ortho_mode .............. bi
+  bord_p2_anchor ............... group_mix
+  resume ....................... True
+  resume_dir ................... None
+  tqdm ......................... True
+  rank ......................... 0
+  world_size ................... 1
+Probing Dataset
+Probing end. Max data state 1, total length 11435
+11435
+Num LM instances: 11435
+train num 11435
+Probing Dataset
+Probing end. Max data state 1, total length 1000
+1000
+Num LM instances: 1000
+Probing Dataset
+Probing end. Max data state 1, total length 17346712
+17346712
+Num LM instances: 17346712
+train num 17346712
+Train iters per epoch 357
+total_iters 1785
+[load] restored transformer.wte.weight from lm_head.weight in /dev/shm/aiskylimit_new_nothingnew_2/os_vdkl/models/init-gpt2-120M
+ > number of parameters: 124439808
+Model load time: 2.119292736053467s
+ > BORD bi-orthogonal LoRA experts: 28,311,552 | trainable: 28,311,552 / 152,751,360 (18.53%) | freeze_base=True | K=3, r=128, alpha=128.0, blocks=[6, 7, 8, 9, 10, 11], targets=attn.c_attn,attn.c_proj,mlp.c_fc,mlp.c_proj
+Optimizer = AdamW
+LR scheduler = cosine | warmup_steps = 89/1785 | lr = 0.0003 | lr_min = 1e-07
+Model mem
+ |===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 0            |        cudaMalloc retries: 0         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      | 421228 KiB | 531820 KiB |    918 MiB | 519532 KiB |
+|       from large pool | 408697 KiB | 519289 KiB |    872 MiB | 484729 KiB |
+|       from small pool |  12531 KiB |  29811 KiB |     46 MiB |  34803 KiB |
+|---------------------------------------------------------------------------|
+| Active memory         | 421228 KiB | 531820 KiB |    918 MiB | 519532 KiB |
+|       from large pool | 408697 KiB | 519289 KiB |    872 MiB | 484729 KiB |
+|       from small pool |  12531 KiB |  29811 KiB |     46 MiB |  34803 KiB |
+|---------------------------------------------------------------------------|
+| Requested memory      | 421222 KiB | 531814 KiB |    918 MiB | 519526 KiB |
+|       from large pool | 408697 KiB | 519289 KiB |    872 MiB | 484729 KiB |
+|       from small pool |  12525 KiB |  29805 KiB |     46 MiB |  34797 KiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   | 665600 KiB | 665600 KiB | 706560 KiB |  40960 KiB |
+|       from large pool | 634880 KiB | 634880 KiB | 675840 KiB |  40960 KiB |
+|       from small pool |  30720 KiB |  30720 KiB |  30720 KiB |      0 KiB |
+|---------------------------------------------------------------------------|
+| Non-releasable memory |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Allocations           |     174    |     221    |     432    |     258    |
+|       from large pool |      52    |      69    |     140    |      88    |
+|       from small pool |     122    |     152    |     292    |     170    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     174    |     221    |     432    |     258    |
+|       from large pool |      52    |      69    |     140    |      88    |
+|       from small pool |     122    |     152    |     292    |     170    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.65it/s]
+ > number of parameters: 1557611200
+Start Fine-tuning
+dp size 1
+Evaluating:   0%|          | 0/16 [00:00<?, ?it/s]`generation_config` default values have been modified to match model-specific defaults: {'bos_token_id': 50256}. If this is not desired, please set these values explicitly.
+Evaluating:   6%|▋         | 1/16 [00:14<03:36, 14.45s/it]Evaluating:  12%|█▎        | 2/16 [00:27<03:14, 13.91s/it]Evaluating:  19%|█▉        | 3/16 [00:41<02:56, 13.60s/it]Evaluating:  25%|██▌       | 4/16 [00:53<02:37, 13.13s/it]Evaluating:  31%|███▏      | 5/16 [01:06<02:24, 13.14s/it][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/run_config.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/0_prepare.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+Evaluating:  38%|███▊      | 6/16 [01:20<02:13, 13.33s/it][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+[hf] pushed logs=5 models=0 dry_run=0
+Evaluating:  44%|████▍     | 7/16 [01:33<01:59, 13.32s/it]Evaluating:  50%|█████     | 8/16 [01:47<01:46, 13.33s/it]Evaluating:  56%|█████▋    | 9/16 [02:00<01:33, 13.34s/it]Evaluating:  62%|██████▎   | 10/16 [02:14<01:20, 13.45s/it]Evaluating:  69%|██████▉   | 11/16 [02:27<01:06, 13.38s/it]Evaluating:  75%|███████▌  | 12/16 [02:40<00:53, 13.38s/it][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/1_phase1.log
+[hf] pushed logs=1 models=0 dry_run=0
+Evaluating:  81%|████████▏ | 13/16 [02:54<00:40, 13.49s/it]Evaluating:  88%|████████▊ | 14/16 [03:08<00:27, 13.51s/it]Evaluating:  94%|█████████▍| 15/16 [03:21<00:13, 13.43s/it]Evaluating: 100%|██████████| 16/16 [03:34<00:00, 13.27s/it]Evaluating: 100%|██████████| 16/16 [03:34<00:00, 13.40s/it]
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0
+dev_expert0 | {'exact_match': 3.3, 'rougeL': 21.4208}
+dev_expert1 | {'exact_match': 3.0, 'rougeL': 21.6857}
+dev_expert2 | {'exact_match': 2.8, 'rougeL': 20.7982}
+dev | avg_loss: 2.649951472878456 | {'exact_match': 3.0, 'rougeL': 21.6857, 'best_expert': 1, 'experts_rougeL': [21.4208, 21.6857, 20.7982]} | threshold: 0.0
+eval wall time: 3m39s (219.5s) over 16 batches, 1000 examples
+time estimate | this run 1785 steps | 357 steps/epoch | full schedule 5 epochs | ETA starts after the warmup step
+train:   0%|          | 0/1785 [00:00<?, ?step/s]train ep 1/5:   0%|          | 0/1785 [00:00<?, ?step/s]train ep 1/5:   0%|          | 1/1785 [00:02<1:01:41,  2.07s/step, ds=6.3077, loss=9.9386, lr=3.37e-06, sec=1.8]train ep 1/5:   0%|          | 2/1785 [00:05<1:19:19,  2.67s/step, ds=6.5627, loss=10.0979, lr=6.74e-06, sec=3.3]train ep 1/5:   0%|          | 3/1785 [00:08<1:19:44,  2.68s/step, ds=5.5135, loss=9.1863, lr=1.01e-05, sec=2.7] time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.47s/step | this run eta 43m41s | full 5 epochs (1785 steps, 357/epoch) train 43m47s + eval 21m57s = 1h5m44s
+****************************************************************************************************
+train | epoch   0 | Iter:      6/  3570 | global iter:      4/  1785 | loss: 7.4760 | ds_loss: 4.8359 | lr: 1.3483e-05 | scale:     1.0000 | micro time: 1.404 | step time: 2.286 | l_group_rkl: 6.4479 l_rkl: 6.4484 jsd_top: 0.0784 gamma: 0.0070 r_bi_ortho: 0.0000 a_ortho: 0.0000 b_ortho: 0.0000 q_rest_mean: 0.1936 q_rest_max: 0.2335 p_rest_mean: 0.0001 rkl_expert_min: 6.4196 rkl_expert_max: 6.4864 rkl_expert_gap: 0.0668 entropy_gain: 0.0784 student_entropy: 2.1846 teacher_entropy: 0.0161 logit_std_student: 3.6426 logit_std_teacher: 3.4421 lora_delta_rms: 0.0001 | eta 43m41s | full 5ep 1h5m44s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   0%|          | 4/1785 [00:10<1:20:05,  2.70s/step, ds=5.5135, loss=9.1863, lr=1.01e-05, sec=2.7]train ep 1/5:   0%|          | 4/1785 [00:10<1:20:05,  2.70s/step, ds=5.2945, loss=8.8102, lr=1.35e-05, sec=2.7]train ep 1/5:   0%|          | 5/1785 [00:13<1:20:02,  2.70s/step, ds=6.7110, loss=10.3461, lr=1.69e-05, sec=2.7]train ep 1/5:   0%|          | 6/1785 [00:16<1:19:59,  2.70s/step, ds=6.0503, loss=9.5554, lr=2.02e-05, sec=2.8] train ep 1/5:   0%|          | 7/1785 [00:18<1:19:57,  2.70s/step, ds=5.6781, loss=9.1909, lr=2.36e-05, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.39s/step | this run eta 41m18s | full 5 epochs (1785 steps, 357/epoch) train 41m29s + eval 21m57s = 1h3m26s
+****************************************************************************************************
+train | epoch   0 | Iter:     14/  3570 | global iter:      8/  1785 | loss: 9.3407 | ds_loss: 5.8374 | lr: 2.6966e-05 | scale:     1.0000 | micro time: 1.318 | step time: 2.692 | l_group_rkl: 5.8374 l_rkl: 5.8387 jsd_top: 0.0766 gamma: 0.0168 r_bi_ortho: 0.0001 a_ortho: 0.0000 b_ortho: 0.0001 q_rest_mean: 0.1657 q_rest_max: 0.2042 p_rest_mean: 0.0001 rkl_expert_min: 5.7990 rkl_expert_max: 5.8745 rkl_expert_gap: 0.0756 entropy_gain: 0.0766 student_entropy: 1.9597 teacher_entropy: 0.0172 logit_std_student: 3.7635 logit_std_teacher: 3.4601 lora_delta_rms: 0.0001 | eta 41m18s | full 5ep 1h3m26s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   0%|          | 8/1785 [00:21<1:19:59,  2.70s/step, ds=5.6781, loss=9.1909, lr=2.36e-05, sec=2.7]train ep 1/5:   0%|          | 8/1785 [00:21<1:19:59,  2.70s/step, ds=6.5115, loss=9.9657, lr=2.70e-05, sec=2.6]train ep 1/5:   1%|          | 9/1785 [00:24<1:19:56,  2.70s/step, ds=6.4678, loss=9.9306, lr=3.03e-05, sec=2.7]train ep 1/5:   1%|          | 10/1785 [00:27<1:19:53,  2.70s/step, ds=6.0028, loss=9.4689, lr=3.37e-05, sec=3.1]train ep 1/5:   1%|          | 11/1785 [00:30<1:19:50,  2.70s/step, ds=6.2699, loss=9.8303, lr=3.71e-05, sec=2.6]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.39s/step | this run eta 41m7s | full 5 epochs (1785 steps, 357/epoch) train 41m24s + eval 21m57s = 1h3m21s
+****************************************************************************************************
+train | epoch   0 | Iter:     22/  3570 | global iter:     12/  1785 | loss: 9.8131 | ds_loss: 6.3039 | lr: 4.0449e-05 | scale:     1.0000 | micro time: 1.352 | step time: 2.773 | l_group_rkl: 6.3030 l_rkl: 6.3052 jsd_top: 0.0784 gamma: 0.0280 r_bi_ortho: 0.0017 a_ortho: 0.0000 b_ortho: 0.0017 q_rest_mean: 0.1874 q_rest_max: 0.2274 p_rest_mean: 0.0001 rkl_expert_min: 6.2618 rkl_expert_max: 6.3572 rkl_expert_gap: 0.0954 entropy_gain: 0.0784 student_entropy: 2.1126 teacher_entropy: 0.0176 logit_std_student: 3.6656 logit_std_teacher: 3.4323 lora_delta_rms: 0.0001 | eta 41m7s | full 5ep 1h3m21s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   1%|          | 12/1785 [00:32<1:21:18,  2.75s/step, ds=6.2699, loss=9.8303, lr=3.71e-05, sec=2.6]train ep 1/5:   1%|          | 12/1785 [00:32<1:21:18,  2.75s/step, ds=5.9936, loss=9.2637, lr=4.04e-05, sec=2.7]train ep 1/5:   1%|          | 13/1785 [00:35<1:21:15,  2.75s/step, ds=5.8559, loss=9.4355, lr=4.38e-05, sec=2.7]train ep 1/5:   1%|          | 14/1785 [00:38<1:21:13,  2.75s/step, ds=6.1947, loss=9.8435, lr=4.72e-05, sec=2.7]train ep 1/5:   1%|          | 15/1785 [00:40<1:21:10,  2.75s/step, ds=5.4799, loss=9.0537, lr=5.06e-05, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m46s | full 5 epochs (1785 steps, 357/epoch) train 41m8s + eval 21m57s = 1h3m4s
+****************************************************************************************************
+train | epoch   0 | Iter:     30/  3570 | global iter:     16/  1785 | loss: 9.6867 | ds_loss: 6.1493 | lr: 5.3933e-05 | scale:     1.0000 | micro time: 1.399 | step time: 2.717 | l_group_rkl: 6.1426 l_rkl: 6.1457 jsd_top: 0.0805 gamma: 0.0392 r_bi_ortho: 0.0134 a_ortho: 0.0000 b_ortho: 0.0134 q_rest_mean: 0.1755 q_rest_max: 0.2162 p_rest_mean: 0.0001 rkl_expert_min: 6.1081 rkl_expert_max: 6.1848 rkl_expert_gap: 0.0767 entropy_gain: 0.0805 student_entropy: 2.0086 teacher_entropy: 0.0169 logit_std_student: 3.7705 logit_std_teacher: 3.4585 lora_delta_rms: 0.0001 | eta 40m46s | full 5ep 1h3m4s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+train ep 1/5:   1%|          | 16/1785 [00:43<1:20:48,  2.74s/step, ds=5.4799, loss=9.0537, lr=5.06e-05, sec=2.7]train ep 1/5:   1%|          | 16/1785 [00:43<1:20:48,  2.74s/step, ds=6.4281, loss=9.9710, lr=5.39e-05, sec=2.8][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+train ep 1/5:   1%|          | 17/1785 [00:46<1:20:45,  2.74s/step, ds=6.6410, loss=10.1620, lr=5.73e-05, sec=2.8][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert2.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert2.jsonl
+train ep 1/5:   1%|          | 18/1785 [00:49<1:20:42,  2.74s/step, ds=6.6320, loss=10.1981, lr=6.07e-05, sec=3.0][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert1.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert1.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/eval/0/answers_expert0.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/eval/0/answers_expert0.jsonl
+train ep 1/5:   1%|          | 19/1785 [00:52<1:20:40,  2.74s/step, ds=6.4202, loss=10.2076, lr=6.40e-05, sec=2.8][hf] pushed logs=7 models=0 dry_run=0
+time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.39s/step | this run eta 40m51s | full 5 epochs (1785 steps, 357/epoch) train 41m19s + eval 21m57s = 1h3m16s
+****************************************************************************************************
+train | epoch   0 | Iter:     38/  3570 | global iter:     20/  1785 | loss: 9.9221 | ds_loss: 6.3685 | lr: 6.7416e-05 | scale:     1.0000 | micro time: 1.351 | step time: 2.825 | l_group_rkl: 6.3501 l_rkl: 6.3542 jsd_top: 0.0823 gamma: 0.0504 r_bi_ortho: 0.0369 a_ortho: 0.0000 b_ortho: 0.0369 q_rest_mean: 0.1809 q_rest_max: 0.2220 p_rest_mean: 0.0000 rkl_expert_min: 6.3243 rkl_expert_max: 6.3805 rkl_expert_gap: 0.0562 entropy_gain: 0.0823 student_entropy: 2.0479 teacher_entropy: 0.0173 logit_std_student: 3.8249 logit_std_teacher: 3.4505 lora_delta_rms: 0.0001 | eta 40m51s | full 5ep 1h3m16s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   1%|          | 20/1785 [00:55<1:21:32,  2.77s/step, ds=6.4202, loss=10.2076, lr=6.40e-05, sec=2.8]train ep 1/5:   1%|          | 20/1785 [00:55<1:21:32,  2.77s/step, ds=6.0483, loss=9.4858, lr=6.74e-05, sec=2.7] train ep 1/5:   1%|          | 21/1785 [00:57<1:21:29,  2.77s/step, ds=6.1595, loss=9.6704, lr=7.08e-05, sec=2.6]train ep 1/5:   1%|          | 22/1785 [01:00<1:21:26,  2.77s/step, ds=6.0856, loss=9.5885, lr=7.42e-05, sec=2.8]train ep 1/5:   1%|▏         | 23/1785 [01:03<1:21:23,  2.77s/step, ds=5.9198, loss=9.6818, lr=7.75e-05, sec=2.6]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m26s | full 5 epochs (1785 steps, 357/epoch) train 40m59s + eval 21m57s = 1h2m56s
+****************************************************************************************************
+train | epoch   0 | Iter:     46/  3570 | global iter:     24/  1785 | loss: 9.5617 | ds_loss: 6.0045 | lr: 8.0899e-05 | scale:     1.0000 | micro time: 1.318 | step time: 2.651 | l_group_rkl: 5.9771 l_rkl: 5.9823 jsd_top: 0.0836 gamma: 0.0616 r_bi_ortho: 0.0549 a_ortho: 0.0000 b_ortho: 0.0549 q_rest_mean: 0.1559 q_rest_max: 0.1953 p_rest_mean: 0.0000 rkl_expert_min: 5.9440 rkl_expert_max: 6.0137 rkl_expert_gap: 0.0697 entropy_gain: 0.0836 student_entropy: 1.7657 teacher_entropy: 0.0116 logit_std_student: 4.0700 logit_std_teacher: 3.4727 lora_delta_rms: 0.0001 | eta 40m26s | full 5ep 1h2m56s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   1%|▏         | 24/1785 [01:05<1:20:24,  2.74s/step, ds=5.9198, loss=9.6818, lr=7.75e-05, sec=2.6]train ep 1/5:   1%|▏         | 24/1785 [01:05<1:20:24,  2.74s/step, ds=5.9304, loss=9.4793, lr=8.09e-05, sec=2.7]train ep 1/5:   1%|▏         | 25/1785 [01:08<1:20:21,  2.74s/step, ds=6.3429, loss=9.8957, lr=8.43e-05, sec=3.0]train ep 1/5:   1%|▏         | 26/1785 [01:11<1:20:18,  2.74s/step, ds=6.2864, loss=9.8943, lr=8.76e-05, sec=2.7]train ep 1/5:   2%|▏         | 27/1785 [01:14<1:20:15,  2.74s/step, ds=5.8096, loss=9.5189, lr=9.10e-05, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m25s | full 5 epochs (1785 steps, 357/epoch) train 41m4s + eval 21m57s = 1h3m1s
+****************************************************************************************************
+train | epoch   0 | Iter:     54/  3570 | global iter:     28/  1785 | loss: 9.5951 | ds_loss: 6.0112 | lr: 9.4382e-05 | scale:     1.0000 | micro time: 1.374 | step time: 2.792 | l_group_rkl: 5.9811 l_rkl: 5.9876 jsd_top: 0.0881 gamma: 0.0728 r_bi_ortho: 0.0601 a_ortho: 0.0000 b_ortho: 0.0601 q_rest_mean: 0.1536 q_rest_max: 0.1941 p_rest_mean: 0.0001 rkl_expert_min: 5.9486 rkl_expert_max: 6.0223 rkl_expert_gap: 0.0737 entropy_gain: 0.0881 student_entropy: 1.7452 teacher_entropy: 0.0210 logit_std_student: 3.9933 logit_std_teacher: 3.4229 lora_delta_rms: 0.0002 | eta 40m25s | full 5ep 1h3m1s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   2%|▏         | 28/1785 [01:16<1:20:44,  2.76s/step, ds=5.8096, loss=9.5189, lr=9.10e-05, sec=2.7]train ep 1/5:   2%|▏         | 28/1785 [01:16<1:20:44,  2.76s/step, ds=4.9387, loss=8.6684, lr=9.44e-05, sec=2.7]train ep 1/5:   2%|▏         | 29/1785 [01:19<1:20:41,  2.76s/step, ds=6.2555, loss=9.8587, lr=9.78e-05, sec=2.8]train ep 1/5:   2%|▏         | 30/1785 [01:22<1:20:38,  2.76s/step, ds=6.1916, loss=9.7328, lr=1.01e-04, sec=2.7]train ep 1/5:   2%|▏         | 31/1785 [01:25<1:20:36,  2.76s/step, ds=6.5642, loss=10.1297, lr=1.04e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m14s | full 5 epochs (1785 steps, 357/epoch) train 40m58s + eval 21m57s = 1h2m55s
+****************************************************************************************************
+train | epoch   0 | Iter:     62/  3570 | global iter:     32/  1785 | loss: 9.4168 | ds_loss: 5.8364 | lr: 1.0787e-04 | scale:     1.0000 | micro time: 1.370 | step time: 2.713 | l_group_rkl: 5.8069 l_rkl: 5.8146 jsd_top: 0.0923 gamma: 0.0840 r_bi_ortho: 0.0590 a_ortho: 0.0000 b_ortho: 0.0590 q_rest_mean: 0.1439 q_rest_max: 0.1847 p_rest_mean: 0.0001 rkl_expert_min: 5.7696 rkl_expert_max: 5.8580 rkl_expert_gap: 0.0884 entropy_gain: 0.0923 student_entropy: 1.5604 teacher_entropy: 0.0166 logit_std_student: 4.2469 logit_std_teacher: 3.4515 lora_delta_rms: 0.0002 | eta 40m14s | full 5ep 1h2m55s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   2%|▏         | 31/1785 [01:27<1:20:36,  2.76s/step, ds=6.5642, loss=10.1297, lr=1.04e-04, sec=2.8]train ep 1/5:   2%|▏         | 32/1785 [01:27<1:20:31,  2.76s/step, ds=6.5642, loss=10.1297, lr=1.04e-04, sec=2.8]train ep 1/5:   2%|▏         | 32/1785 [01:27<1:20:31,  2.76s/step, ds=6.1539, loss=9.9850, lr=1.08e-04, sec=2.8] train ep 1/5:   2%|▏         | 33/1785 [01:30<1:20:29,  2.76s/step, ds=6.5348, loss=10.1054, lr=1.11e-04, sec=2.7]train ep 1/5:   2%|▏         | 34/1785 [01:33<1:20:26,  2.76s/step, ds=5.5487, loss=9.1271, lr=1.15e-04, sec=2.9] train ep 1/5:   2%|▏         | 35/1785 [01:36<1:20:23,  2.76s/step, ds=5.8501, loss=9.5009, lr=1.18e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m10s | full 5 epochs (1785 steps, 357/epoch) train 41m0s + eval 21m57s = 1h2m56s
+****************************************************************************************************
+train | epoch   0 | Iter:     70/  3570 | global iter:     36/  1785 | loss: 9.3779 | ds_loss: 5.7407 | lr: 1.2135e-04 | scale:     1.0000 | micro time: 1.326 | step time: 2.767 | l_group_rkl: 5.7137 l_rkl: 5.7228 jsd_top: 0.0955 gamma: 0.0952 r_bi_ortho: 0.0539 a_ortho: 0.0000 b_ortho: 0.0539 q_rest_mean: 0.1250 q_rest_max: 0.1648 p_rest_mean: 0.0000 rkl_expert_min: 5.6778 rkl_expert_max: 5.7725 rkl_expert_gap: 0.0948 entropy_gain: 0.0955 student_entropy: 1.3976 teacher_entropy: 0.0133 logit_std_student: 4.3726 logit_std_teacher: 3.4456 lora_delta_rms: 0.0003 | eta 40m10s | full 5ep 1h2m56s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   2%|▏         | 36/1785 [01:39<1:20:34,  2.76s/step, ds=5.8501, loss=9.5009, lr=1.18e-04, sec=2.7]train ep 1/5:   2%|▏         | 36/1785 [01:39<1:20:34,  2.76s/step, ds=6.0551, loss=9.6552, lr=1.21e-04, sec=2.7]train ep 1/5:   2%|▏         | 37/1785 [01:41<1:20:31,  2.76s/step, ds=6.1203, loss=9.7214, lr=1.25e-04, sec=2.7]train ep 1/5:   2%|▏         | 38/1785 [01:44<1:20:28,  2.76s/step, ds=5.9582, loss=9.5925, lr=1.28e-04, sec=2.8]train ep 1/5:   2%|▏         | 39/1785 [01:47<1:20:25,  2.76s/step, ds=5.9039, loss=9.5397, lr=1.31e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m5s | full 5 epochs (1785 steps, 357/epoch) train 41m0s + eval 21m57s = 1h2m57s
+****************************************************************************************************
+train | epoch   0 | Iter:     78/  3570 | global iter:     40/  1785 | loss: 9.6086 | ds_loss: 5.9919 | lr: 1.3483e-04 | scale:     1.0000 | micro time: 1.445 | step time: 2.759 | l_group_rkl: 5.9679 l_rkl: 5.9786 jsd_top: 0.1004 gamma: 0.1064 r_bi_ortho: 0.0480 a_ortho: 0.0000 b_ortho: 0.0479 q_rest_mean: 0.1374 q_rest_max: 0.1795 p_rest_mean: 0.0000 rkl_expert_min: 5.9342 rkl_expert_max: 6.0328 rkl_expert_gap: 0.0986 entropy_gain: 0.1004 student_entropy: 1.4579 teacher_entropy: 0.0148 logit_std_student: 4.3393 logit_std_teacher: 3.4296 lora_delta_rms: 0.0003 | eta 40m5s | full 5ep 1h2m57s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   2%|▏         | 40/1785 [01:50<1:20:13,  2.76s/step, ds=5.9039, loss=9.5397, lr=1.31e-04, sec=2.7]train ep 1/5:   2%|▏         | 40/1785 [01:50<1:20:13,  2.76s/step, ds=4.7615, loss=8.2539, lr=1.35e-04, sec=2.7]train ep 1/5:   2%|▏         | 41/1785 [01:52<1:20:10,  2.76s/step, ds=5.6725, loss=9.3914, lr=1.38e-04, sec=2.8]train ep 1/5:   2%|▏         | 42/1785 [01:55<1:20:07,  2.76s/step, ds=5.8635, loss=9.5422, lr=1.42e-04, sec=3.0]train ep 1/5:   2%|▏         | 43/1785 [01:58<1:20:04,  2.76s/step, ds=5.8490, loss=9.4705, lr=1.45e-04, sec=2.9]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 40m1s | full 5 epochs (1785 steps, 357/epoch) train 41m2s + eval 21m57s = 1h2m59s
+****************************************************************************************************
+train | epoch   0 | Iter:     86/  3570 | global iter:     44/  1785 | loss: 9.1245 | ds_loss: 5.5055 | lr: 1.4831e-04 | scale:     1.0000 | micro time: 1.290 | step time: 2.781 | l_group_rkl: 5.4841 l_rkl: 5.4953 jsd_top: 0.0954 gamma: 0.1176 r_bi_ortho: 0.0427 a_ortho: 0.0001 b_ortho: 0.0426 q_rest_mean: 0.1266 q_rest_max: 0.1660 p_rest_mean: 0.0001 rkl_expert_min: 5.4353 rkl_expert_max: 5.5538 rkl_expert_gap: 0.1185 entropy_gain: 0.0954 student_entropy: 1.3161 teacher_entropy: 0.0180 logit_std_student: 4.4014 logit_std_teacher: 3.4539 lora_delta_rms: 0.0004 | eta 40m1s | full 5ep 1h2m59s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   2%|▏         | 43/1785 [02:00<1:20:04,  2.76s/step, ds=5.8490, loss=9.4705, lr=1.45e-04, sec=2.9]train ep 1/5:   2%|▏         | 44/1785 [02:01<1:20:36,  2.78s/step, ds=5.8490, loss=9.4705, lr=1.45e-04, sec=2.9]train ep 1/5:   2%|▏         | 44/1785 [02:01<1:20:36,  2.78s/step, ds=5.9410, loss=9.5618, lr=1.48e-04, sec=2.7]train ep 1/5:   3%|▎         | 45/1785 [02:04<1:20:34,  2.78s/step, ds=6.0349, loss=9.6804, lr=1.52e-04, sec=2.8]train ep 1/5:   3%|▎         | 46/1785 [02:06<1:20:31,  2.78s/step, ds=5.5154, loss=9.0791, lr=1.55e-04, sec=2.8]train ep 1/5:   3%|▎         | 47/1785 [02:09<1:20:28,  2.78s/step, ds=5.8388, loss=9.3367, lr=1.58e-04, sec=2.6]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m53s | full 5 epochs (1785 steps, 357/epoch) train 40m59s + eval 21m57s = 1h2m56s
+****************************************************************************************************
+train | epoch   0 | Iter:     94/  3570 | global iter:     48/  1785 | loss: 9.2145 | ds_loss: 5.5474 | lr: 1.6180e-04 | scale:     1.0000 | micro time: 1.349 | step time: 2.721 | l_group_rkl: 5.5280 l_rkl: 5.5401 jsd_top: 0.0940 gamma: 0.1289 r_bi_ortho: 0.0388 a_ortho: 0.0001 b_ortho: 0.0387 q_rest_mean: 0.1197 q_rest_max: 0.1577 p_rest_mean: 0.0000 rkl_expert_min: 5.4972 rkl_expert_max: 5.5831 rkl_expert_gap: 0.0859 entropy_gain: 0.0940 student_entropy: 1.2967 teacher_entropy: 0.0152 logit_std_student: 4.3876 logit_std_teacher: 3.4277 lora_delta_rms: 0.0004 | eta 39m53s | full 5ep 1h2m56s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   3%|▎         | 48/1785 [02:12<1:20:02,  2.76s/step, ds=5.8388, loss=9.3367, lr=1.58e-04, sec=2.6]train ep 1/5:   3%|▎         | 48/1785 [02:12<1:20:02,  2.76s/step, ds=5.2118, loss=8.7703, lr=1.62e-04, sec=2.7]train ep 1/5:   3%|▎         | 49/1785 [02:14<1:19:59,  2.76s/step, ds=4.8636, loss=8.5748, lr=1.65e-04, sec=2.7]train ep 1/5:   3%|▎         | 50/1785 [02:17<1:19:57,  2.76s/step, ds=6.1009, loss=9.7387, lr=1.69e-04, sec=3.0]train ep 1/5:   3%|▎         | 51/1785 [02:20<1:19:54,  2.76s/step, ds=5.2381, loss=8.8833, lr=1.72e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m50s | full 5 epochs (1785 steps, 357/epoch) train 41m1s + eval 21m57s = 1h2m58s
+****************************************************************************************************
+train | epoch   0 | Iter:    102/  3570 | global iter:     52/  1785 | loss: 9.0637 | ds_loss: 5.4770 | lr: 1.7528e-04 | scale:     1.0000 | micro time: 1.362 | step time: 2.786 | l_group_rkl: 5.4585 l_rkl: 5.4717 jsd_top: 0.0941 gamma: 0.1401 r_bi_ortho: 0.0370 a_ortho: 0.0001 b_ortho: 0.0368 q_rest_mean: 0.1113 q_rest_max: 0.1496 p_rest_mean: 0.0000 rkl_expert_min: 5.4189 rkl_expert_max: 5.5365 rkl_expert_gap: 0.1176 entropy_gain: 0.0941 student_entropy: 1.2294 teacher_entropy: 0.0137 logit_std_student: 4.4045 logit_std_teacher: 3.4415 lora_delta_rms: 0.0005 | eta 39m50s | full 5ep 1h2m58s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+train ep 1/5:   3%|▎         | 52/1785 [02:23<1:20:16,  2.78s/step, ds=5.2381, loss=8.8833, lr=1.72e-04, sec=2.8]train ep 1/5:   3%|▎         | 52/1785 [02:23<1:20:16,  2.78s/step, ds=4.8565, loss=8.2182, lr=1.75e-04, sec=2.8][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+train ep 1/5:   3%|▎         | 53/1785 [02:26<1:20:13,  2.78s/step, ds=5.4334, loss=8.6912, lr=1.79e-04, sec=2.9]train ep 1/5:   3%|▎         | 54/1785 [02:29<1:20:10,  2.78s/step, ds=5.5411, loss=9.0757, lr=1.82e-04, sec=2.8]train ep 1/5:   3%|▎         | 55/1785 [02:32<1:20:07,  2.78s/step, ds=5.7016, loss=9.3373, lr=1.85e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m47s | full 5 epochs (1785 steps, 357/epoch) train 41m4s + eval 21m57s = 1h3m1s
+****************************************************************************************************
+train | epoch   0 | Iter:    110/  3570 | global iter:     56/  1785 | loss: 9.0424 | ds_loss: 5.5761 | lr: 1.8876e-04 | scale:     1.0000 | micro time: 1.364 | step time: 2.798 | l_group_rkl: 5.5578 l_rkl: 5.5730 jsd_top: 0.1001 gamma: 0.1513 r_bi_ortho: 0.0367 a_ortho: 0.0001 b_ortho: 0.0365 q_rest_mean: 0.1268 q_rest_max: 0.1664 p_rest_mean: 0.0001 rkl_expert_min: 5.5290 rkl_expert_max: 5.6173 rkl_expert_gap: 0.0883 entropy_gain: 0.1001 student_entropy: 1.3641 teacher_entropy: 0.0241 logit_std_student: 4.3607 logit_std_teacher: 3.4592 lora_delta_rms: 0.0005 | eta 39m47s | full 5ep 1h3m1s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   3%|▎         | 56/1785 [02:34<1:20:17,  2.79s/step, ds=5.7016, loss=9.3373, lr=1.85e-04, sec=2.8]train ep 1/5:   3%|▎         | 56/1785 [02:34<1:20:17,  2.79s/step, ds=5.8203, loss=9.3967, lr=1.89e-04, sec=2.7]train ep 1/5:   3%|▎         | 57/1785 [02:37<1:20:15,  2.79s/step, ds=5.7184, loss=9.1771, lr=1.92e-04, sec=2.7]train ep 1/5:   3%|▎         | 58/1785 [02:40<1:20:12,  2.79s/step, ds=6.1653, loss=9.7961, lr=1.96e-04, sec=2.9]train ep 1/5:   3%|▎         | 59/1785 [02:43<1:20:09,  2.79s/step, ds=5.0675, loss=8.6753, lr=1.99e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m40s | full 5 epochs (1785 steps, 357/epoch) train 41m2s + eval 21m57s = 1h2m59s
+****************************************************************************************************
+train | epoch   0 | Iter:    118/  3570 | global iter:     60/  1785 | loss: 8.9963 | ds_loss: 5.4406 | lr: 2.0225e-04 | scale:     1.0000 | micro time: 1.327 | step time: 2.734 | l_group_rkl: 5.4224 l_rkl: 5.4397 jsd_top: 0.1067 gamma: 0.1625 r_bi_ortho: 0.0365 a_ortho: 0.0002 b_ortho: 0.0363 q_rest_mean: 0.1060 q_rest_max: 0.1452 p_rest_mean: 0.0001 rkl_expert_min: 5.3754 rkl_expert_max: 5.5025 rkl_expert_gap: 0.1271 entropy_gain: 0.1067 student_entropy: 1.1145 teacher_entropy: 0.0193 logit_std_student: 4.7266 logit_std_teacher: 3.4662 lora_delta_rms: 0.0006 | eta 39m40s | full 5ep 1h2m59s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   3%|▎         | 60/1785 [02:45<1:19:39,  2.77s/step, ds=5.0675, loss=8.6753, lr=1.99e-04, sec=2.7]train ep 1/5:   3%|▎         | 60/1785 [02:45<1:19:39,  2.77s/step, ds=3.8800, loss=7.6542, lr=2.02e-04, sec=2.6]train ep 1/5:   3%|▎         | 61/1785 [02:48<1:19:37,  2.77s/step, ds=6.1391, loss=9.6469, lr=2.06e-04, sec=2.8]train ep 1/5:   3%|▎         | 62/1785 [02:51<1:19:34,  2.77s/step, ds=5.6216, loss=9.4625, lr=2.09e-04, sec=2.8]train ep 1/5:   4%|▎         | 63/1785 [02:54<1:19:31,  2.77s/step, ds=4.7255, loss=8.1435, lr=2.12e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m33s | full 5 epochs (1785 steps, 357/epoch) train 41m1s + eval 21m57s = 1h2m58s
+****************************************************************************************************
+train | epoch   0 | Iter:    126/  3570 | global iter:     64/  1785 | loss: 8.8114 | ds_loss: 5.2170 | lr: 2.1573e-04 | scale:     1.0000 | micro time: 1.387 | step time: 2.742 | l_group_rkl: 5.1994 l_rkl: 5.2170 jsd_top: 0.1010 gamma: 0.1737 r_bi_ortho: 0.0352 a_ortho: 0.0002 b_ortho: 0.0349 q_rest_mean: 0.1015 q_rest_max: 0.1387 p_rest_mean: 0.0000 rkl_expert_min: 5.1819 rkl_expert_max: 5.2507 rkl_expert_gap: 0.0689 entropy_gain: 0.1010 student_entropy: 1.0829 teacher_entropy: 0.0163 logit_std_student: 4.6897 logit_std_teacher: 3.4388 lora_delta_rms: 0.0006 | eta 39m33s | full 5ep 1h2m58s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   4%|▎         | 64/1785 [02:56<1:19:23,  2.77s/step, ds=4.7255, loss=8.1435, lr=2.12e-04, sec=2.7]train ep 1/5:   4%|▎         | 64/1785 [02:56<1:19:23,  2.77s/step, ds=5.5584, loss=9.0896, lr=2.16e-04, sec=2.7]train ep 1/5:   4%|▎         | 65/1785 [02:59<1:19:20,  2.77s/step, ds=5.5163, loss=9.0479, lr=2.19e-04, sec=2.7]train ep 1/5:   4%|▎         | 66/1785 [03:02<1:19:17,  2.77s/step, ds=5.4439, loss=8.7369, lr=2.22e-04, sec=3.0]train ep 1/5:   4%|▍         | 67/1785 [03:05<1:19:15,  2.77s/step, ds=5.6511, loss=9.1734, lr=2.26e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m28s | full 5 epochs (1785 steps, 357/epoch) train 41m1s + eval 21m57s = 1h2m58s
+****************************************************************************************************
+train | epoch   0 | Iter:    134/  3570 | global iter:     68/  1785 | loss: 8.9160 | ds_loss: 5.3961 | lr: 2.2921e-04 | scale:     1.0000 | micro time: 1.336 | step time: 2.758 | l_group_rkl: 5.3792 l_rkl: 5.3985 jsd_top: 0.1043 gamma: 0.1849 r_bi_ortho: 0.0337 a_ortho: 0.0002 b_ortho: 0.0334 q_rest_mean: 0.1044 q_rest_max: 0.1424 p_rest_mean: 0.0000 rkl_expert_min: 5.3269 rkl_expert_max: 5.4699 rkl_expert_gap: 0.1430 entropy_gain: 0.1043 student_entropy: 1.0586 teacher_entropy: 0.0104 logit_std_student: 4.7610 logit_std_teacher: 3.4409 lora_delta_rms: 0.0007 | eta 39m28s | full 5ep 1h2m58s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   4%|▍         | 67/1785 [03:07<1:19:15,  2.77s/step, ds=5.6511, loss=9.1734, lr=2.26e-04, sec=2.7]train ep 1/5:   4%|▍         | 68/1785 [03:07<1:19:15,  2.77s/step, ds=5.6511, loss=9.1734, lr=2.26e-04, sec=2.7]train ep 1/5:   4%|▍         | 68/1785 [03:07<1:19:15,  2.77s/step, ds=4.8117, loss=8.2781, lr=2.29e-04, sec=2.6]train ep 1/5:   4%|▍         | 69/1785 [03:10<1:19:12,  2.77s/step, ds=4.4321, loss=7.9338, lr=2.33e-04, sec=2.6]train ep 1/5:   4%|▍         | 70/1785 [03:13<1:19:09,  2.77s/step, ds=4.7321, loss=8.1267, lr=2.36e-04, sec=2.7]train ep 1/5:   4%|▍         | 71/1785 [03:15<1:19:06,  2.77s/step, ds=5.1800, loss=8.6856, lr=2.39e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m19s | full 5 epochs (1785 steps, 357/epoch) train 40m58s + eval 21m57s = 1h2m55s
+****************************************************************************************************
+train | epoch   0 | Iter:    142/  3570 | global iter:     72/  1785 | loss: 8.4023 | ds_loss: 4.9078 | lr: 2.4270e-04 | scale:     1.0000 | micro time: 1.412 | step time: 2.691 | l_group_rkl: 4.8916 l_rkl: 4.9108 jsd_top: 0.0979 gamma: 0.1961 r_bi_ortho: 0.0323 a_ortho: 0.0003 b_ortho: 0.0321 q_rest_mean: 0.0995 q_rest_max: 0.1357 p_rest_mean: 0.0001 rkl_expert_min: 4.8585 rkl_expert_max: 4.9655 rkl_expert_gap: 0.1070 entropy_gain: 0.0979 student_entropy: 1.0705 teacher_entropy: 0.0170 logit_std_student: 4.5568 logit_std_teacher: 3.4674 lora_delta_rms: 0.0007 | eta 39m19s | full 5ep 1h2m55s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   4%|▍         | 72/1785 [03:18<1:18:31,  2.75s/step, ds=5.1800, loss=8.6856, lr=2.39e-04, sec=2.8]train ep 1/5:   4%|▍         | 72/1785 [03:18<1:18:31,  2.75s/step, ds=5.3226, loss=8.7523, lr=2.43e-04, sec=2.7]train ep 1/5:   4%|▍         | 73/1785 [03:21<1:18:28,  2.75s/step, ds=4.7405, loss=8.1891, lr=2.46e-04, sec=2.8]train ep 1/5:   4%|▍         | 74/1785 [03:24<1:18:25,  2.75s/step, ds=5.9662, loss=9.3090, lr=2.49e-04, sec=3.0]train ep 1/5:   4%|▍         | 75/1785 [03:27<1:18:23,  2.75s/step, ds=5.4115, loss=8.8626, lr=2.53e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m14s | full 5 epochs (1785 steps, 357/epoch) train 40m58s + eval 21m57s = 1h2m55s
+****************************************************************************************************
+train | epoch   0 | Iter:    150/  3570 | global iter:     76/  1785 | loss: 8.5947 | ds_loss: 5.0944 | lr: 2.5618e-04 | scale:     1.0000 | micro time: 1.283 | step time: 2.762 | l_group_rkl: 5.0787 l_rkl: 5.1006 jsd_top: 0.1059 gamma: 0.2073 r_bi_ortho: 0.0315 a_ortho: 0.0003 b_ortho: 0.0312 q_rest_mean: 0.0933 q_rest_max: 0.1297 p_rest_mean: 0.0000 rkl_expert_min: 5.0483 rkl_expert_max: 5.1547 rkl_expert_gap: 0.1063 entropy_gain: 0.1059 student_entropy: 0.9326 teacher_entropy: 0.0115 logit_std_student: 4.9317 logit_std_teacher: 3.4580 lora_delta_rms: 0.0008 | eta 39m14s | full 5ep 1h2m55s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   4%|▍         | 76/1785 [03:29<1:18:50,  2.77s/step, ds=5.4115, loss=8.8626, lr=2.53e-04, sec=2.7]train ep 1/5:   4%|▍         | 76/1785 [03:29<1:18:50,  2.77s/step, ds=5.3162, loss=9.0073, lr=2.56e-04, sec=2.7]train ep 1/5:   4%|▍         | 77/1785 [03:32<1:18:47,  2.77s/step, ds=5.6170, loss=9.1841, lr=2.60e-04, sec=2.6]train ep 1/5:   4%|▍         | 78/1785 [03:35<1:18:44,  2.77s/step, ds=5.6419, loss=9.0684, lr=2.63e-04, sec=2.8]train ep 1/5:   4%|▍         | 79/1785 [03:38<1:18:41,  2.77s/step, ds=6.0475, loss=9.4540, lr=2.66e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m8s | full 5 epochs (1785 steps, 357/epoch) train 40m58s + eval 21m57s = 1h2m55s
+****************************************************************************************************
+train | epoch   0 | Iter:    158/  3570 | global iter:     80/  1785 | loss: 8.9285 | ds_loss: 5.3274 | lr: 2.6966e-04 | scale:     1.0000 | micro time: 1.395 | step time: 2.747 | l_group_rkl: 5.3123 l_rkl: 5.3365 jsd_top: 0.1111 gamma: 0.2185 r_bi_ortho: 0.0303 a_ortho: 0.0003 b_ortho: 0.0300 q_rest_mean: 0.0966 q_rest_max: 0.1360 p_rest_mean: 0.0001 rkl_expert_min: 5.2781 rkl_expert_max: 5.4022 rkl_expert_gap: 0.1242 entropy_gain: 0.1111 student_entropy: 0.9897 teacher_entropy: 0.0193 logit_std_student: 5.0046 logit_std_teacher: 3.4500 lora_delta_rms: 0.0008 | eta 39m8s | full 5ep 1h2m55s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   4%|▍         | 79/1785 [03:40<1:18:41,  2.77s/step, ds=6.0475, loss=9.4540, lr=2.66e-04, sec=2.8]train ep 1/5:   4%|▍         | 80/1785 [03:40<1:18:30,  2.76s/step, ds=6.0475, loss=9.4540, lr=2.66e-04, sec=2.8]train ep 1/5:   4%|▍         | 80/1785 [03:40<1:18:30,  2.76s/step, ds=5.6195, loss=9.2064, lr=2.70e-04, sec=2.8]train ep 1/5:   5%|▍         | 81/1785 [03:43<1:18:27,  2.76s/step, ds=4.5902, loss=8.0595, lr=2.73e-04, sec=2.7]train ep 1/5:   5%|▍         | 82/1785 [03:46<1:18:25,  2.76s/step, ds=5.1669, loss=8.7919, lr=2.76e-04, sec=3.0]train ep 1/5:   5%|▍         | 83/1785 [03:49<1:18:22,  2.76s/step, ds=5.8817, loss=9.4030, lr=2.80e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 39m5s | full 5 epochs (1785 steps, 357/epoch) train 41m1s + eval 21m57s = 1h2m57s
+****************************************************************************************************
+train | epoch   0 | Iter:    166/  3570 | global iter:     84/  1785 | loss: 9.0489 | ds_loss: 5.5548 | lr: 2.8315e-04 | scale:     1.0000 | micro time: 1.394 | step time: 2.816 | l_group_rkl: 5.5403 l_rkl: 5.5658 jsd_top: 0.1112 gamma: 0.2297 r_bi_ortho: 0.0291 a_ortho: 0.0003 b_ortho: 0.0288 q_rest_mean: 0.1078 q_rest_max: 0.1478 p_rest_mean: 0.0000 rkl_expert_min: 5.4997 rkl_expert_max: 5.6165 rkl_expert_gap: 0.1169 entropy_gain: 0.1112 student_entropy: 1.0704 teacher_entropy: 0.0144 logit_std_student: 4.8129 logit_std_teacher: 3.4378 lora_delta_rms: 0.0009 | eta 39m5s | full 5ep 1h2m57s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   5%|▍         | 84/1785 [03:52<1:18:44,  2.78s/step, ds=5.8817, loss=9.4030, lr=2.80e-04, sec=2.7]train ep 1/5:   5%|▍         | 84/1785 [03:52<1:18:44,  2.78s/step, ds=4.6547, loss=8.2050, lr=2.83e-04, sec=2.7]train ep 1/5:   5%|▍         | 85/1785 [03:54<1:18:41,  2.78s/step, ds=5.3375, loss=8.8899, lr=2.87e-04, sec=2.8][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+train ep 1/5:   5%|▍         | 86/1785 [03:57<1:18:38,  2.78s/step, ds=5.6945, loss=9.2145, lr=2.90e-04, sec=2.8][hf] dataset sonspeed/bord-results:gpt2/jobs/job_bord_gpt2_20261221_133026.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_133026.log
+train ep 1/5:   5%|▍         | 87/1785 [04:00<1:18:35,  2.78s/step, ds=4.9572, loss=8.3315, lr=2.93e-04, sec=2.6]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m58s | full 5 epochs (1785 steps, 357/epoch) train 41m0s + eval 21m57s = 1h2m56s
+****************************************************************************************************
+train | epoch   0 | Iter:    174/  3570 | global iter:     88/  1785 | loss: 8.8568 | ds_loss: 5.3899 | lr: 2.9663e-04 | scale:     1.0000 | micro time: 1.394 | step time: 2.729 | l_group_rkl: 5.3757 l_rkl: 5.4028 jsd_top: 0.1128 gamma: 0.2409 r_bi_ortho: 0.0284 a_ortho: 0.0004 b_ortho: 0.0280 q_rest_mean: 0.0938 q_rest_max: 0.1325 p_rest_mean: 0.0001 rkl_expert_min: 5.3498 rkl_expert_max: 5.4487 rkl_expert_gap: 0.0988 entropy_gain: 0.1128 student_entropy: 1.0056 teacher_entropy: 0.0188 logit_std_student: 5.0294 logit_std_teacher: 3.4489 lora_delta_rms: 0.0010 | eta 38m58s | full 5ep 1h2m56s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   5%|▍         | 88/1785 [04:03<1:18:20,  2.77s/step, ds=4.9572, loss=8.3315, lr=2.93e-04, sec=2.6]train ep 1/5:   5%|▍         | 88/1785 [04:03<1:18:20,  2.77s/step, ds=5.6465, loss=9.0685, lr=2.97e-04, sec=2.7][hf] pushed logs=2 models=0 dry_run=0
+train ep 1/5:   5%|▍         | 89/1785 [04:06<1:18:18,  2.77s/step, ds=5.7328, loss=9.3261, lr=3.00e-04, sec=2.9]train ep 1/5:   5%|▌         | 90/1785 [04:08<1:18:15,  2.77s/step, ds=6.1598, loss=9.7476, lr=3.00e-04, sec=2.8]train ep 1/5:   5%|▌         | 91/1785 [04:11<1:18:12,  2.77s/step, ds=4.8013, loss=8.2811, lr=3.00e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m52s | full 5 epochs (1785 steps, 357/epoch) train 40m59s + eval 21m57s = 1h2m56s
+****************************************************************************************************
+train | epoch   0 | Iter:    182/  3570 | global iter:     92/  1785 | loss: 8.9317 | ds_loss: 5.4481 | lr: 3.0000e-04 | scale:     1.0000 | micro time: 1.308 | step time: 2.741 | l_group_rkl: 5.4342 l_rkl: 5.4630 jsd_top: 0.1141 gamma: 0.2521 r_bi_ortho: 0.0277 a_ortho: 0.0004 b_ortho: 0.0273 q_rest_mean: 0.0944 q_rest_max: 0.1333 p_rest_mean: 0.0000 rkl_expert_min: 5.3965 rkl_expert_max: 5.5158 rkl_expert_gap: 0.1193 entropy_gain: 0.1141 student_entropy: 0.9054 teacher_entropy: 0.0108 logit_std_student: 5.1349 logit_std_teacher: 3.4456 lora_delta_rms: 0.0010 | eta 38m52s | full 5ep 1h2m56s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   5%|▌         | 92/1785 [04:14<1:17:58,  2.76s/step, ds=4.8013, loss=8.2811, lr=3.00e-04, sec=2.7]train ep 1/5:   5%|▌         | 92/1785 [04:14<1:17:58,  2.76s/step, ds=5.4249, loss=8.9352, lr=3.00e-04, sec=2.6]train ep 1/5:   5%|▌         | 93/1785 [04:16<1:17:55,  2.76s/step, ds=5.6019, loss=9.1515, lr=3.00e-04, sec=2.8]train ep 1/5:   5%|▌         | 94/1785 [04:19<1:17:52,  2.76s/step, ds=4.7788, loss=8.3213, lr=3.00e-04, sec=2.7]train ep 1/5:   5%|▌         | 95/1785 [04:22<1:17:50,  2.76s/step, ds=4.3323, loss=7.8226, lr=3.00e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m49s | full 5 epochs (1785 steps, 357/epoch) train 41m1s + eval 21m57s = 1h2m58s
+****************************************************************************************************
+train | epoch   0 | Iter:    190/  3570 | global iter:     96/  1785 | loss: 8.6464 | ds_loss: 5.1789 | lr: 2.9999e-04 | scale:     1.0000 | micro time: 1.651 | step time: 2.813 | l_group_rkl: 5.1655 l_rkl: 5.1944 jsd_top: 0.1099 gamma: 0.2633 r_bi_ortho: 0.0269 a_ortho: 0.0004 b_ortho: 0.0265 q_rest_mean: 0.0918 q_rest_max: 0.1290 p_rest_mean: 0.0001 rkl_expert_min: 5.1611 rkl_expert_max: 5.2295 rkl_expert_gap: 0.0683 entropy_gain: 0.1099 student_entropy: 0.9311 teacher_entropy: 0.0158 logit_std_student: 5.0248 logit_std_teacher: 3.4611 lora_delta_rms: 0.0011 | eta 38m49s | full 5ep 1h2m58s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   5%|▌         | 96/1785 [04:25<1:18:47,  2.80s/step, ds=4.3323, loss=7.8226, lr=3.00e-04, sec=2.8]train ep 1/5:   5%|▌         | 96/1785 [04:25<1:18:47,  2.80s/step, ds=5.3674, loss=8.7936, lr=3.00e-04, sec=3.2]train ep 1/5:   5%|▌         | 97/1785 [04:28<1:18:44,  2.80s/step, ds=5.5057, loss=9.2739, lr=3.00e-04, sec=2.7]train ep 1/5:   5%|▌         | 98/1785 [04:31<1:18:42,  2.80s/step, ds=5.3829, loss=8.8966, lr=3.00e-04, sec=2.6]train ep 1/5:   6%|▌         | 99/1785 [04:33<1:18:39,  2.80s/step, ds=4.9848, loss=8.2992, lr=3.00e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m42s | full 5 epochs (1785 steps, 357/epoch) train 41m0s + eval 21m57s = 1h2m57s
+****************************************************************************************************
+train | epoch   0 | Iter:    198/  3570 | global iter:    100/  1785 | loss: 8.8813 | ds_loss: 5.4158 | lr: 2.9997e-04 | scale:     1.0000 | micro time: 1.341 | step time: 2.726 | l_group_rkl: 5.4028 l_rkl: 5.4347 jsd_top: 0.1163 gamma: 0.2745 r_bi_ortho: 0.0260 a_ortho: 0.0004 b_ortho: 0.0255 q_rest_mean: 0.1055 q_rest_max: 0.1463 p_rest_mean: 0.0001 rkl_expert_min: 5.3841 rkl_expert_max: 5.4878 rkl_expert_gap: 0.1037 entropy_gain: 0.1163 student_entropy: 1.0406 teacher_entropy: 0.0164 logit_std_student: 4.9372 logit_std_teacher: 3.4165 lora_delta_rms: 0.0011 | eta 38m42s | full 5ep 1h2m57s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   6%|▌         | 100/1785 [04:36<1:17:49,  2.77s/step, ds=4.9848, loss=8.2992, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 100/1785 [04:36<1:17:49,  2.77s/step, ds=5.5272, loss=8.8842, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 101/1785 [04:39<1:17:46,  2.77s/step, ds=5.1108, loss=8.7040, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 102/1785 [04:42<1:17:43,  2.77s/step, ds=5.7627, loss=9.2678, lr=3.00e-04, sec=2.9]train ep 1/5:   6%|▌         | 103/1785 [04:44<1:17:40,  2.77s/step, ds=4.8797, loss=8.3030, lr=3.00e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m37s | full 5 epochs (1785 steps, 357/epoch) train 41m1s + eval 21m57s = 1h2m58s
+****************************************************************************************************
+train | epoch   0 | Iter:    206/  3570 | global iter:    104/  1785 | loss: 8.8079 | ds_loss: 5.3383 | lr: 2.9995e-04 | scale:     1.0000 | micro time: 1.466 | step time: 2.780 | l_group_rkl: 5.3258 l_rkl: 5.3590 jsd_top: 0.1163 gamma: 0.2857 r_bi_ortho: 0.0250 a_ortho: 0.0005 b_ortho: 0.0245 q_rest_mean: 0.0955 q_rest_max: 0.1338 p_rest_mean: 0.0000 rkl_expert_min: 5.3230 rkl_expert_max: 5.3932 rkl_expert_gap: 0.0702 entropy_gain: 0.1163 student_entropy: 0.9540 teacher_entropy: 0.0155 logit_std_student: 5.0935 logit_std_teacher: 3.4376 lora_delta_rms: 0.0012 | eta 38m37s | full 5ep 1h2m58s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   6%|▌         | 103/1785 [04:47<1:17:40,  2.77s/step, ds=4.8797, loss=8.3030, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 104/1785 [04:47<1:17:54,  2.78s/step, ds=4.8797, loss=8.3030, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 104/1785 [04:47<1:17:54,  2.78s/step, ds=6.0181, loss=9.4962, lr=3.00e-04, sec=2.9]train ep 1/5:   6%|▌         | 105/1785 [04:50<1:17:51,  2.78s/step, ds=4.8312, loss=8.2500, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 106/1785 [04:53<1:17:48,  2.78s/step, ds=5.3052, loss=8.6695, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 107/1785 [04:55<1:17:46,  2.78s/step, ds=5.4290, loss=8.8750, lr=3.00e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m30s | full 5 epochs (1785 steps, 357/epoch) train 40m59s + eval 21m57s = 1h2m55s
+****************************************************************************************************
+train | epoch   0 | Iter:    214/  3570 | global iter:    108/  1785 | loss: 8.7261 | ds_loss: 5.2600 | lr: 2.9992e-04 | scale:     1.0000 | micro time: 1.335 | step time: 2.696 | l_group_rkl: 5.2480 l_rkl: 5.2813 jsd_top: 0.1122 gamma: 0.2969 r_bi_ortho: 0.0240 a_ortho: 0.0005 b_ortho: 0.0236 q_rest_mean: 0.0972 q_rest_max: 0.1362 p_rest_mean: 0.0001 rkl_expert_min: 5.2211 rkl_expert_max: 5.3343 rkl_expert_gap: 0.1132 entropy_gain: 0.1122 student_entropy: 0.9696 teacher_entropy: 0.0182 logit_std_student: 4.9944 logit_std_teacher: 3.4519 lora_delta_rms: 0.0012 | eta 38m30s | full 5ep 1h2m55s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   6%|▌         | 108/1785 [04:58<1:17:02,  2.76s/step, ds=5.4290, loss=8.8750, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 108/1785 [04:58<1:17:02,  2.76s/step, ds=6.3363, loss=9.8030, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 109/1785 [05:01<1:16:59,  2.76s/step, ds=6.3542, loss=9.8044, lr=3.00e-04, sec=2.8]train ep 1/5:   6%|▌         | 110/1785 [05:04<1:16:56,  2.76s/step, ds=5.8796, loss=9.5006, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▌         | 111/1785 [05:06<1:16:53,  2.76s/step, ds=4.6929, loss=8.2845, lr=3.00e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m25s | full 5 epochs (1785 steps, 357/epoch) train 40m59s + eval 21m57s = 1h2m56s
+****************************************************************************************************
+train | epoch   0 | Iter:    222/  3570 | global iter:    112/  1785 | loss: 9.1279 | ds_loss: 5.6155 | lr: 2.9988e-04 | scale:     1.0000 | micro time: 1.298 | step time: 2.757 | l_group_rkl: 5.6038 l_rkl: 5.6402 jsd_top: 0.1180 gamma: 0.3081 r_bi_ortho: 0.0233 a_ortho: 0.0005 b_ortho: 0.0228 q_rest_mean: 0.1095 q_rest_max: 0.1513 p_rest_mean: 0.0000 rkl_expert_min: 5.5782 rkl_expert_max: 5.7116 rkl_expert_gap: 0.1334 entropy_gain: 0.1180 student_entropy: 0.9799 teacher_entropy: 0.0130 logit_std_student: 5.1332 logit_std_teacher: 3.4380 lora_delta_rms: 0.0013 | eta 38m25s | full 5ep 1h2m56s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   6%|▋         | 112/1785 [05:09<1:16:54,  2.76s/step, ds=4.6929, loss=8.2845, lr=3.00e-04, sec=2.8]train ep 1/5:   6%|▋         | 112/1785 [05:09<1:16:54,  2.76s/step, ds=4.9562, loss=8.3742, lr=3.00e-04, sec=2.6]train ep 1/5:   6%|▋         | 113/1785 [05:12<1:16:52,  2.76s/step, ds=4.0444, loss=7.5033, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▋         | 114/1785 [05:15<1:16:49,  2.76s/step, ds=5.1810, loss=8.5784, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▋         | 115/1785 [05:17<1:16:46,  2.76s/step, ds=6.2580, loss=9.7165, lr=3.00e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m17s | full 5 epochs (1785 steps, 357/epoch) train 40m56s + eval 21m57s = 1h2m53s
+****************************************************************************************************
+train | epoch   0 | Iter:    230/  3570 | global iter:    116/  1785 | loss: 8.6919 | ds_loss: 5.2366 | lr: 2.9983e-04 | scale:     1.0000 | micro time: 1.298 | step time: 2.674 | l_group_rkl: 5.2252 l_rkl: 5.2619 jsd_top: 0.1150 gamma: 0.3193 r_bi_ortho: 0.0229 a_ortho: 0.0005 b_ortho: 0.0224 q_rest_mean: 0.0856 q_rest_max: 0.1238 p_rest_mean: 0.0000 rkl_expert_min: 5.2082 rkl_expert_max: 5.3155 rkl_expert_gap: 0.1073 entropy_gain: 0.1150 student_entropy: 0.8431 teacher_entropy: 0.0120 logit_std_student: 5.2664 logit_std_teacher: 3.4649 lora_delta_rms: 0.0013 | eta 38m17s | full 5ep 1h2m53s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   6%|▋         | 116/1785 [05:20<1:16:17,  2.74s/step, ds=6.2580, loss=9.7165, lr=3.00e-04, sec=2.7]train ep 1/5:   6%|▋         | 116/1785 [05:20<1:16:17,  2.74s/step, ds=5.4562, loss=9.1136, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 117/1785 [05:23<1:16:14,  2.74s/step, ds=5.4730, loss=8.9571, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 118/1785 [05:25<1:16:11,  2.74s/step, ds=5.5621, loss=8.9631, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 119/1785 [05:28<1:16:08,  2.74s/step, ds=5.7132, loss=9.0504, lr=3.00e-04, sec=3.0]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m13s | full 5 epochs (1785 steps, 357/epoch) train 40m58s + eval 21m57s = 1h2m55s
+****************************************************************************************************
+train | epoch   0 | Iter:    238/  3570 | global iter:    120/  1785 | loss: 8.8225 | ds_loss: 5.3778 | lr: 2.9977e-04 | scale:     1.0000 | micro time: 1.361 | step time: 2.801 | l_group_rkl: 5.3664 l_rkl: 5.4057 jsd_top: 0.1190 gamma: 0.3305 r_bi_ortho: 0.0227 a_ortho: 0.0005 b_ortho: 0.0222 q_rest_mean: 0.1000 q_rest_max: 0.1403 p_rest_mean: 0.0001 rkl_expert_min: 5.3583 rkl_expert_max: 5.4507 rkl_expert_gap: 0.0923 entropy_gain: 0.1190 student_entropy: 0.9711 teacher_entropy: 0.0179 logit_std_student: 5.1213 logit_std_teacher: 3.4758 lora_delta_rms: 0.0014 | eta 38m13s | full 5ep 1h2m55s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   7%|▋         | 119/1785 [05:30<1:16:08,  2.74s/step, ds=5.7132, loss=9.0504, lr=3.00e-04, sec=3.0]train ep 1/5:   7%|▋         | 120/1785 [05:31<1:16:37,  2.76s/step, ds=5.7132, loss=9.0504, lr=3.00e-04, sec=3.0]train ep 1/5:   7%|▋         | 120/1785 [05:31<1:16:37,  2.76s/step, ds=3.7445, loss=7.4121, lr=3.00e-04, sec=2.7][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+train ep 1/5:   7%|▋         | 121/1785 [05:34<1:16:34,  2.76s/step, ds=5.1365, loss=8.8706, lr=3.00e-04, sec=2.6][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf] pushed logs=4 models=0 dry_run=0
+train ep 1/5:   7%|▋         | 122/1785 [05:36<1:16:32,  2.76s/step, ds=5.2809, loss=8.5159, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 123/1785 [05:39<1:16:29,  2.76s/step, ds=5.5428, loss=9.0635, lr=3.00e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m5s | full 5 epochs (1785 steps, 357/epoch) train 40m55s + eval 21m57s = 1h2m52s
+****************************************************************************************************
+train | epoch   0 | Iter:    246/  3570 | global iter:    124/  1785 | loss: 8.6931 | ds_loss: 5.1944 | lr: 2.9970e-04 | scale:     1.0000 | micro time: 1.360 | step time: 2.666 | l_group_rkl: 5.1832 l_rkl: 5.2237 jsd_top: 0.1184 gamma: 0.3417 r_bi_ortho: 0.0224 a_ortho: 0.0006 b_ortho: 0.0219 q_rest_mean: 0.0832 q_rest_max: 0.1220 p_rest_mean: 0.0000 rkl_expert_min: 5.1615 rkl_expert_max: 5.2823 rkl_expert_gap: 0.1207 entropy_gain: 0.1184 student_entropy: 0.7968 teacher_entropy: 0.0107 logit_std_student: 5.3535 logit_std_teacher: 3.4610 lora_delta_rms: 0.0014 | eta 38m5s | full 5ep 1h2m52s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   7%|▋         | 124/1785 [05:42<1:15:52,  2.74s/step, ds=5.5428, loss=9.0635, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 124/1785 [05:42<1:15:52,  2.74s/step, ds=4.9615, loss=8.3255, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 125/1785 [05:45<1:15:49,  2.74s/step, ds=4.6029, loss=7.7525, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 126/1785 [05:47<1:15:47,  2.74s/step, ds=5.1243, loss=8.5844, lr=3.00e-04, sec=2.9]train ep 1/5:   7%|▋         | 127/1785 [05:50<1:15:44,  2.74s/step, ds=5.1244, loss=8.6016, lr=3.00e-04, sec=2.9]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 38m1s | full 5 epochs (1785 steps, 357/epoch) train 40m57s + eval 21m57s = 1h2m54s
+****************************************************************************************************
+train | epoch   0 | Iter:    254/  3570 | global iter:    128/  1785 | loss: 8.5880 | ds_loss: 5.1702 | lr: 2.9963e-04 | scale:     1.0000 | micro time: 1.329 | step time: 2.807 | l_group_rkl: 5.1593 l_rkl: 5.2000 jsd_top: 0.1152 gamma: 0.3529 r_bi_ortho: 0.0217 a_ortho: 0.0006 b_ortho: 0.0212 q_rest_mean: 0.0975 q_rest_max: 0.1378 p_rest_mean: 0.0000 rkl_expert_min: 5.1522 rkl_expert_max: 5.2371 rkl_expert_gap: 0.0849 entropy_gain: 0.1152 student_entropy: 0.9298 teacher_entropy: 0.0159 logit_std_student: 5.1065 logit_std_teacher: 3.4353 lora_delta_rms: 0.0014 | eta 38m1s | full 5ep 1h2m54s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   7%|▋         | 128/1785 [05:53<1:16:14,  2.76s/step, ds=5.1244, loss=8.6016, lr=3.00e-04, sec=2.9]train ep 1/5:   7%|▋         | 128/1785 [05:53<1:16:14,  2.76s/step, ds=5.1650, loss=8.5354, lr=3.00e-04, sec=2.6]train ep 1/5:   7%|▋         | 129/1785 [05:56<1:16:12,  2.76s/step, ds=5.6193, loss=9.1343, lr=3.00e-04, sec=2.8]train ep 1/5:   7%|▋         | 130/1785 [05:59<1:16:09,  2.76s/step, ds=5.3463, loss=8.7822, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 131/1785 [06:01<1:16:06,  2.76s/step, ds=5.1858, loss=8.5452, lr=3.00e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 37m55s | full 5 epochs (1785 steps, 357/epoch) train 40m56s + eval 21m57s = 1h2m53s
+****************************************************************************************************
+train | epoch   0 | Iter:    262/  3570 | global iter:    132/  1785 | loss: 8.6228 | ds_loss: 5.2117 | lr: 2.9955e-04 | scale:     1.0000 | micro time: 1.377 | step time: 2.738 | l_group_rkl: 5.2011 l_rkl: 5.2432 jsd_top: 0.1158 gamma: 0.3641 r_bi_ortho: 0.0213 a_ortho: 0.0006 b_ortho: 0.0207 q_rest_mean: 0.0924 q_rest_max: 0.1332 p_rest_mean: 0.0001 rkl_expert_min: 5.1961 rkl_expert_max: 5.2806 rkl_expert_gap: 0.0845 entropy_gain: 0.1158 student_entropy: 0.9185 teacher_entropy: 0.0220 logit_std_student: 5.1835 logit_std_teacher: 3.4571 lora_delta_rms: 0.0015 | eta 37m55s | full 5ep 1h2m53s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   7%|▋         | 132/1785 [06:04<1:15:58,  2.76s/step, ds=5.1858, loss=8.5452, lr=3.00e-04, sec=2.8]train ep 1/5:   7%|▋         | 132/1785 [06:04<1:15:58,  2.76s/step, ds=5.5546, loss=9.1013, lr=3.00e-04, sec=2.7]train ep 1/5:   7%|▋         | 133/1785 [06:07<1:15:55,  2.76s/step, ds=5.2597, loss=8.7741, lr=3.00e-04, sec=2.8]train ep 1/5:   8%|▊         | 134/1785 [06:10<1:15:52,  2.76s/step, ds=5.5433, loss=8.7917, lr=3.00e-04, sec=2.7]train ep 1/5:   8%|▊         | 135/1785 [06:12<1:15:49,  2.76s/step, ds=5.7107, loss=9.0491, lr=2.99e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 37m49s | full 5 epochs (1785 steps, 357/epoch) train 40m56s + eval 21m57s = 1h2m53s
+****************************************************************************************************
+train | epoch   0 | Iter:    270/  3570 | global iter:    136/  1785 | loss: 8.9304 | ds_loss: 5.5585 | lr: 2.9946e-04 | scale:     1.0000 | micro time: 1.422 | step time: 2.733 | l_group_rkl: 5.5480 l_rkl: 5.5919 jsd_top: 0.1168 gamma: 0.3754 r_bi_ortho: 0.0209 a_ortho: 0.0006 b_ortho: 0.0203 q_rest_mean: 0.0968 q_rest_max: 0.1369 p_rest_mean: 0.0001 rkl_expert_min: 5.5482 rkl_expert_max: 5.6269 rkl_expert_gap: 0.0787 entropy_gain: 0.1168 student_entropy: 0.9685 teacher_entropy: 0.0186 logit_std_student: 5.1906 logit_std_teacher: 3.4355 lora_delta_rms: 0.0015 | eta 37m49s | full 5ep 1h2m53s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   8%|▊         | 136/1785 [06:15<1:16:23,  2.78s/step, ds=5.7107, loss=9.0491, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 136/1785 [06:15<1:16:23,  2.78s/step, ds=4.2251, loss=7.6259, lr=2.99e-04, sec=3.0]train ep 1/5:   8%|▊         | 137/1785 [06:18<1:16:20,  2.78s/step, ds=4.9876, loss=8.1713, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 138/1785 [06:21<1:16:17,  2.78s/step, ds=4.5249, loss=8.0938, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 139/1785 [06:24<1:16:15,  2.78s/step, ds=4.9669, loss=8.6062, lr=2.99e-04, sec=2.7]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 37m44s | full 5 epochs (1785 steps, 357/epoch) train 40m57s + eval 21m57s = 1h2m53s
+****************************************************************************************************
+train | epoch   0 | Iter:    278/  3570 | global iter:    140/  1785 | loss: 8.2669 | ds_loss: 4.8854 | lr: 2.9936e-04 | scale:     1.0000 | micro time: 1.357 | step time: 2.776 | l_group_rkl: 4.8751 l_rkl: 4.9177 jsd_top: 0.1100 gamma: 0.3866 r_bi_ortho: 0.0205 a_ortho: 0.0006 b_ortho: 0.0198 q_rest_mean: 0.0885 q_rest_max: 0.1265 p_rest_mean: 0.0001 rkl_expert_min: 4.8748 rkl_expert_max: 4.9673 rkl_expert_gap: 0.0925 entropy_gain: 0.1100 student_entropy: 0.8706 teacher_entropy: 0.0179 logit_std_student: 5.1203 logit_std_teacher: 3.4587 lora_delta_rms: 0.0016 | eta 37m44s | full 5ep 1h2m53s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   8%|▊         | 140/1785 [06:26<1:15:45,  2.76s/step, ds=4.9669, loss=8.6062, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 140/1785 [06:26<1:15:45,  2.76s/step, ds=4.8068, loss=8.3199, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 141/1785 [06:29<1:15:42,  2.76s/step, ds=5.5833, loss=9.0743, lr=2.99e-04, sec=2.8]train ep 1/5:   8%|▊         | 142/1785 [06:32<1:15:40,  2.76s/step, ds=5.1216, loss=8.5250, lr=2.99e-04, sec=2.6]train ep 1/5:   8%|▊         | 143/1785 [06:35<1:15:37,  2.76s/step, ds=4.7294, loss=8.1732, lr=2.99e-04, sec=2.9]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 37m39s | full 5 epochs (1785 steps, 357/epoch) train 40m57s + eval 21m57s = 1h2m54s
+****************************************************************************************************
+train | epoch   0 | Iter:    286/  3570 | global iter:    144/  1785 | loss: 8.6482 | ds_loss: 5.1996 | lr: 2.9925e-04 | scale:     1.0000 | micro time: 1.460 | step time: 2.772 | l_group_rkl: 5.1896 l_rkl: 5.2365 jsd_top: 0.1181 gamma: 0.3978 r_bi_ortho: 0.0202 a_ortho: 0.0006 b_ortho: 0.0195 q_rest_mean: 0.0874 q_rest_max: 0.1258 p_rest_mean: 0.0001 rkl_expert_min: 5.1817 rkl_expert_max: 5.2727 rkl_expert_gap: 0.0910 entropy_gain: 0.1181 student_entropy: 0.8729 teacher_entropy: 0.0169 logit_std_student: 5.2392 logit_std_teacher: 3.4205 lora_delta_rms: 0.0016 | eta 37m39s | full 5ep 1h2m54s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   8%|▊         | 143/1785 [06:37<1:15:37,  2.76s/step, ds=4.7294, loss=8.1732, lr=2.99e-04, sec=2.9]train ep 1/5:   8%|▊         | 144/1785 [06:37<1:15:44,  2.77s/step, ds=4.7294, loss=8.1732, lr=2.99e-04, sec=2.9]train ep 1/5:   8%|▊         | 144/1785 [06:37<1:15:44,  2.77s/step, ds=5.0542, loss=8.4273, lr=2.99e-04, sec=2.8]train ep 1/5:   8%|▊         | 145/1785 [06:40<1:15:41,  2.77s/step, ds=5.3795, loss=8.5199, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 146/1785 [06:43<1:15:39,  2.77s/step, ds=4.7165, loss=8.0891, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 147/1785 [06:45<1:15:36,  2.77s/step, ds=4.6776, loss=8.1227, lr=2.99e-04, sec=2.6]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 37m31s | full 5 epochs (1785 steps, 357/epoch) train 40m55s + eval 21m57s = 1h2m51s
+****************************************************************************************************
+train | epoch   0 | Iter:    294/  3570 | global iter:    148/  1785 | loss: 8.5588 | ds_loss: 5.1781 | lr: 2.9914e-04 | scale:     1.0000 | micro time: 1.338 | step time: 2.661 | l_group_rkl: 5.1681 l_rkl: 5.2155 jsd_top: 0.1160 gamma: 0.4090 r_bi_ortho: 0.0200 a_ortho: 0.0007 b_ortho: 0.0194 q_rest_mean: 0.0837 q_rest_max: 0.1213 p_rest_mean: 0.0000 rkl_expert_min: 5.1630 rkl_expert_max: 5.2648 rkl_expert_gap: 0.1018 entropy_gain: 0.1160 student_entropy: 0.8230 teacher_entropy: 0.0120 logit_std_student: 5.3722 logit_std_teacher: 3.4538 lora_delta_rms: 0.0016 | eta 37m31s | full 5ep 1h2m51s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   8%|▊         | 148/1785 [06:48<1:14:54,  2.75s/step, ds=4.6776, loss=8.1227, lr=2.99e-04, sec=2.6]train ep 1/5:   8%|▊         | 148/1785 [06:48<1:14:54,  2.75s/step, ds=4.6944, loss=8.3279, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 149/1785 [06:51<1:14:51,  2.75s/step, ds=5.8271, loss=9.2682, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 150/1785 [06:54<1:14:48,  2.75s/step, ds=5.8208, loss=9.1619, lr=2.99e-04, sec=2.7]train ep 1/5:   8%|▊         | 151/1785 [06:56<1:14:46,  2.75s/step, ds=4.1506, loss=7.5690, lr=2.99e-04, sec=2.9]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.38s/step | this run eta 37m26s | full 5 epochs (1785 steps, 357/epoch) train 40m55s + eval 21m57s = 1h2m51s
+****************************************************************************************************
+train | epoch   0 | Iter:    302/  3570 | global iter:    152/  1785 | loss: 8.6531 | ds_loss: 5.2056 | lr: 2.9901e-04 | scale:     1.0000 | micro time: 1.398 | step time: 2.743 | l_group_rkl: 5.1956 l_rkl: 5.2462 jsd_top: 0.1204 gamma: 0.4202 r_bi_ortho: 0.0200 a_ortho: 0.0007 b_ortho: 0.0193 q_rest_mean: 0.0818 q_rest_max: 0.1205 p_rest_mean: 0.0000 rkl_expert_min: 5.1917 rkl_expert_max: 5.3066 rkl_expert_gap: 0.1148 entropy_gain: 0.1204 student_entropy: 0.8066 teacher_entropy: 0.0122 logit_std_student: 5.4195 logit_std_teacher: 3.4329 lora_delta_rms: 0.0017 | eta 37m26s | full 5ep 1h2m51s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+train ep 1/5:   9%|▊         | 152/1785 [06:59<1:14:39,  2.74s/step, ds=4.1506, loss=7.5690, lr=2.99e-04, sec=2.9]train ep 1/5:   9%|▊         | 152/1785 [06:59<1:14:39,  2.74s/step, ds=3.8734, loss=7.2628, lr=2.99e-04, sec=2.7]train ep 1/5:   9%|▊         | 153/1785 [07:02<1:14:37,  2.74s/step, ds=3.9645, loss=7.3363, lr=2.99e-04, sec=2.7]train ep 1/5:   9%|▊         | 154/1785 [07:04<1:14:34,  2.74s/step, ds=4.1882, loss=7.5489, lr=2.99e-04, sec=2.6][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/logs/hf_push.log
+[hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+train ep 1/5:   9%|▊         | 155/1785 [07:07<1:14:31,  2.74s/step, ds=5.4947, loss=8.8282, lr=2.99e-04, sec=2.7][hf] dataset sonspeed/bord-results:gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.37s/step | this run eta 37m18s | full 5 epochs (1785 steps, 357/epoch) train 40m52s + eval 21m57s = 1h2m49s
+****************************************************************************************************
+train | epoch   0 | Iter:    310/  3570 | global iter:    156/  1785 | loss: 8.1929 | ds_loss: 4.7874 | lr: 2.9888e-04 | scale:     1.0000 | micro time: 1.305 | step time: 2.632 | l_group_rkl: 4.7776 l_rkl: 4.8255 jsd_top: 0.1109 gamma: 0.4314 r_bi_ortho: 0.0196 a_ortho: 0.0007 b_ortho: 0.0189 q_rest_mean: 0.0783 q_rest_max: 0.1141 p_rest_mean: 0.0000 rkl_expert_min: 4.7678 rkl_expert_max: 4.8846 rkl_expert_gap: 0.1168 entropy_gain: 0.1109 student_entropy: 0.7061 teacher_entropy: 0.0082 logit_std_student: 5.5064 logit_std_teacher: 3.4538 lora_delta_rms: 0.0017 | eta 37m18s | full 5ep 1h2m49s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************
+[hf] pushed logs=3 models=0 dry_run=0
+train ep 1/5:   9%|▊         | 156/1785 [07:10<1:13:54,  2.72s/step, ds=5.4947, loss=8.8282, lr=2.99e-04, sec=2.7]train ep 1/5:   9%|▊         | 156/1785 [07:10<1:13:54,  2.72s/step, ds=5.8347, loss=9.2481, lr=2.99e-04, sec=2.7]train ep 1/5:   9%|▉         | 157/1785 [07:13<1:13:51,  2.72s/step, ds=5.8275, loss=9.1081, lr=2.99e-04, sec=2.7]train ep 1/5:   9%|▉         | 158/1785 [07:15<1:13:48,  2.72s/step, ds=5.7508, loss=9.1637, lr=2.99e-04, sec=2.7]train ep 1/5:   9%|▉         | 159/1785 [07:18<1:13:46,  2.72s/step, ds=5.3808, loss=8.8737, lr=2.99e-04, sec=2.8]time estimate | gpu NVIDIA A100-PCIE-40GB x1 | batch 16 | 1.37s/step | this run eta 37m11s | full 5 epochs (1785 steps, 357/epoch) train 40m51s + eval 21m57s = 1h2m48s
+****************************************************************************************************
+train | epoch   0 | Iter:    318/  3570 | global iter:    160/  1785 | loss: 8.8906 | ds_loss: 5.4531 | lr: 2.9874e-04 | scale:     1.0000 | micro time: 1.308 | step time: 2.713 | l_group_rkl: 5.4435 l_rkl: 5.4991 jsd_top: 0.1255 gamma: 0.4426 r_bi_ortho: 0.0190 a_ortho: 0.0007 b_ortho: 0.0183 q_rest_mean: 0.0937 q_rest_max: 0.1339 p_rest_mean: 0.0001 rkl_expert_min: 5.4436 rkl_expert_max: 5.5570 rkl_expert_gap: 0.1134 entropy_gain: 0.1255 student_entropy: 0.8818 teacher_entropy: 0.0163 logit_std_student: 5.3639 logit_std_teacher: 3.4188 lora_delta_rms: 0.0017 | eta 37m11s | full 5ep 1h2m48s
+/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1
+****************************************************************************************************

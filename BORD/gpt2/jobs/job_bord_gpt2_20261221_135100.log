@@ -16344,3 +16344,8 @@ Terminated
 [hf] pushed logs=135 model_dirs=14 dry_run=0
 [git] pushed 12 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
 [hf] pushed logs=0 model_dirs=0 dry_run=0
+[git] pushed 12 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
+
+=== FAILED/STOPPED (exit 143) after 8247s ===
+Logs & partial results: /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5
+Checkpoints (resumable): /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5

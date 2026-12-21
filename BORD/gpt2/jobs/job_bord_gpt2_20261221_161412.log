@@ -2411,3 +2411,6 @@ eval wall time: 55s (55.3s) over 16 batches, 1000 examples
 [hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert1/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/eval/0/answers.jsonl
 [hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/val/expert0/eval/0/answers.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/eval/0/answers.jsonl
 [hf] pushed logs=40 model_dirs=0 dry_run=0
+[git] pushed 41 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
+
+==================== [2026-12-21 16:29:32 | +602s] 4/6 phase 2: full-param refinement from merged_sum_invK (anchor=group_mix, beta=0.5, lr=5e-5) ====================
