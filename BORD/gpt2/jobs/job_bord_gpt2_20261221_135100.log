@@ -16342,3 +16342,5 @@ Terminated
 [hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/generation_config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/generation_config.json
 [hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/live/cache/expert0/config.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0/config.json
 [hf] pushed logs=135 model_dirs=14 dry_run=0
+[git] pushed 12 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
+[hf] pushed logs=0 model_dirs=0 dry_run=0
