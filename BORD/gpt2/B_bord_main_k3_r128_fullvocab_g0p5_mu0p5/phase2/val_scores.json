@@ -1,0 +1,107 @@
+{
+ "0": {
+  "avg_loss": 4.15234375,
+  "exact_match": 3.6,
+  "rougeL": 27.233
+ },
+ "1071": {
+  "avg_loss": 2.9140625,
+  "exact_match": 3.7,
+  "rougeL": 25.5393
+ },
+ "1428": {
+  "avg_loss": 2.9814453125,
+  "exact_match": 3.8,
+  "rougeL": 26.2674
+ },
+ "1785": {
+  "avg_loss": 2.9287109375,
+  "exact_match": 3.5,
+  "rougeL": 25.7164
+ },
+ "2142": {
+  "avg_loss": 2.994140625,
+  "exact_match": 3.5,
+  "rougeL": 25.5241
+ },
+ "2499": {
+  "avg_loss": 2.9921875,
+  "exact_match": 3.1,
+  "rougeL": 25.28
+ },
+ "2856": {
+  "avg_loss": 3.021484375,
+  "exact_match": 3.3,
+  "rougeL": 24.9352
+ },
+ "3213": {
+  "avg_loss": 2.93359375,
+  "exact_match": 3.3,
+  "rougeL": 25.0061
+ },
+ "357": {
+  "avg_loss": 2.9140625,
+  "exact_match": 3.7,
+  "rougeL": 25.5845
+ },
+ "3570": {
+  "avg_loss": 3.021484375,
+  "exact_match": 3.5,
+  "rougeL": 25.0714
+ },
+ "3927": {
+  "avg_loss": 2.9921875,
+  "exact_match": 3.2,
+  "rougeL": 25.1426
+ },
+ "4284": {
+  "avg_loss": 3.009765625,
+  "exact_match": 3.6,
+  "rougeL": 25.2029
+ },
+ "4641": {
+  "avg_loss": 3.025390625,
+  "exact_match": 3.3,
+  "rougeL": 25.1117
+ },
+ "4998": {
+  "avg_loss": 3.0283203125,
+  "exact_match": 3.6,
+  "rougeL": 25.3687
+ },
+ "5355": {
+  "avg_loss": 3.001953125,
+  "exact_match": 3.3,
+  "rougeL": 24.1593
+ },
+ "5712": {
+  "avg_loss": 3.033203125,
+  "exact_match": 3.3,
+  "rougeL": 24.4405
+ },
+ "6069": {
+  "avg_loss": 2.9833984375,
+  "exact_match": 3.3,
+  "rougeL": 24.353
+ },
+ "6426": {
+  "avg_loss": 2.95703125,
+  "exact_match": 2.9,
+  "rougeL": 23.8998
+ },
+ "6783": {
+  "avg_loss": 2.96484375,
+  "exact_match": 3.3,
+  "rougeL": 23.9223
+ },
+ "714": {
+  "avg_loss": 2.9541015625,
+  "exact_match": 3.3,
+  "rougeL": 25.9678
+ },
+ "7140": {
+  "avg_loss": 2.97265625,
+  "exact_match": 3.3,
+  "rougeL": 23.9993
+ }
+}
