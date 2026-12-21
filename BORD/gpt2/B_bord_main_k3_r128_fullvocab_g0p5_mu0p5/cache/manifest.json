@@ -1,0 +1,59 @@
+{
+  "phase1_ckpt": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/1785",
+  "config": {
+    "num_experts": 3,
+    "rank": 128,
+    "alpha": 128.0,
+    "dropout": 0.05,
+    "init_scale": 0.01,
+    "layers": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "targets": "attn.c_attn,attn.c_proj,mlp.c_fc,mlp.c_proj",
+    "freeze_base": true
+  },
+  "save_dtype": "fp32",
+  "experts": {
+    "expert0": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert0",
+      "max_logit_diff": 3.814697265625e-05
+    },
+    "expert1": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert1",
+      "max_logit_diff": null
+    },
+    "expert2": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/expert2",
+      "max_logit_diff": null
+    }
+  },
+  "merged_sums": {
+    "merged_sum_invK": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invK",
+      "lambda": 0.333333
+    },
+    "merged_sum_invSqrtK": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_invSqrtK",
+      "lambda": 0.57735
+    },
+    "merged_sum_0p8": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_0p8",
+      "lambda": 0.8
+    },
+    "merged_sum_1p0": {
+      "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_sum_1p0",
+      "lambda": 1.0
+    }
+  },
+  "merged_ties": {
+    "path": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/merged_ties",
+    "density": 0.5,
+    "lam": 0.8
+  },
+  "bridge_diagnostics": "/dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/bridge_diagnostics.json"
+}

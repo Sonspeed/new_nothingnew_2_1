@@ -1,1 +1,6 @@
 `torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+[bord_merge] wrote 3 experts + 4 Subspace Sum candidates + merged_ties to /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache (21.83s)
+[bord_merge] exact fold check (expert0 max logit diff): 3.81e-05
+[bord_merge] Theorem 4.6 diagnostics: a_ortho=0.00156 | b_ortho=0.00747 | pythagoras_ratio=1.4123 (ideal ~1.0) | svd_rank_retention=0.4667
+[bord_merge] mean_pairwise_cos=0.2062 | expert_rel_norms=[0.037965, 0.036053, 0.037781]
