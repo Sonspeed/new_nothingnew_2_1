@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # BORD GPT-2 XL (1.5B) -> GPT-2 Base (0.1B) (WASD Table 3 / Protocol B) offline job entrypoint.
-# Mirrors OS_VDKL/project_commands.sh structure; by default runs FULL main BORD + ALL ablations
-# (including Full-Vocab A3 and Reviewer-2 B1/B2), evaluating ALL experts, merges, and finals.
+# Runs ONLY the main BORD baseline (ablations removed); Phase 2 starts from the best dev-validated
+# merge among Subspace Sums + TIES (P2_INIT=best_merge). All experts, merges, and finals are evaluated.
 set -euo pipefail
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 
@@ -17,7 +17,6 @@ RESULTS_ROOT="${BORD_RESULTS_ROOT:-${ROOT}/results}"
 
 GPU_IDS="${BORD_GPU_IDS:-${OS_VDKL_GPU_IDS:-6,7}}"
 MIN_FREE_MB="${BORD_MIN_FREE_MB:-${OS_VDKL_MIN_FREE_MB:-20000}}"
-RUN_ABLATIONS="${RUN_ABLATIONS:-1}"
 EVAL_ALL_CANDIDATES="${EVAL_ALL_CANDIDATES:-1}"
 EVAL_ALL_SUMS="${EVAL_ALL_SUMS:-0}"
 
@@ -59,7 +58,7 @@ exec > >(tee -a "${JOB_LOG}") 2>&1
 
 echo "=== BORD GPT-2 FULL job start: $(date '+%F %T') ==="
 echo "ROOT=${ROOT} | ASSETS_DIR=${ASSETS_DIR} | BASE_DIR=${BASE_DIR} | RESULTS_ROOT=${RESULTS_ROOT}"
-echo "GPU_IDS=${GPU_IDS} (GPUS=${GPUS}) | RUN_ABLATIONS=${RUN_ABLATIONS} | EVAL_ALL_CANDIDATES=${EVAL_ALL_CANDIDATES}"
+echo "GPU_IDS=${GPU_IDS} (GPUS=${GPUS}) | EVAL_ALL_CANDIDATES=${EVAL_ALL_CANDIDATES}"
 echo "VLLM_WORKER_MULTIPROC_METHOD=${VLLM_WORKER_MULTIPROC_METHOD}"
 
 if command -v nvidia-smi >/dev/null 2>&1 && [ "${MIN_FREE_MB}" -gt 0 ]; then
@@ -85,87 +84,20 @@ if torch.cuda.is_available():
 # ============================================================================
 # 0. PRE-FLIGHT UNIT TESTS (verify P1/Bridge/P2 gradients & invariants)
 # ============================================================================
-echo; echo ">>> [0/9] Running BORD unit tests (tools/test_bord.py)"
+echo; echo ">>> [0/1] Running BORD unit tests (tools/test_bord.py)"
 python "${ROOT}/tools/test_bord.py"
 
 # ============================================================================
 # 1. MAIN BORD RUN (GPT-2 XL 1.5B -> GPT-2 Base 0.1B, Protocol B, WASD Table 3)
 #    Full-Vocab RKL + Full-Vocab JSD (no Top-64), K=3, r=128, alpha=128,
-#    gamma=0.5, mu=0.5, Subspace Sum lam* init, Phase-2 Group-Mixture Q_bar_P1.
+#    gamma=0.5, mu=0.5, Phase-2 init = best dev merge among Subspace Sums (all lam) + TIES,
+#    Phase-2 Group-Mixture Q_bar_P1 anchor.
 # ============================================================================
 MAIN_RUN="bord_main_k3_r128_fullvocab_g0p5_mu0p5"
-echo; echo ">>> [1/9] MAIN BORD (Protocol B, Full-Vocab + Full JSD, K=3 r=128, Bi-Ortho mu=0.5, Q_bar_P1)"
-VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
+echo; echo ">>> [1/1] MAIN BORD (Protocol B, Full-Vocab + Full JSD, K=3 r=128, Bi-Ortho mu=0.5, Q_bar_P1, P2 init = best of Sum/TIES)"
+VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 P2_INIT=best_merge \
     RUN_NAME="${MAIN_RUN}" \
     bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-if [ "${RUN_ABLATIONS}" = "1" ]; then
-    # ------------------------------------------------------------------------
-    # 2. Ablation A1: Single-LoRA matched total rank (K=1, r=384 = K*r, Full-Vocab)
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [2/9] ABLATION A1: Single-LoRA matched rank (K=1, r=384, Full-Vocab)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full \
-        K=1 RANK=384 ALPHA=384 INIT_SCALE=0.01 GAMMA_MAX=0.0 MU_ORTHO=0.0 ORTHO_MODE=none \
-        SUM_LAMBDAS="1.0" INCLUDE_TIES=0 P2_INIT=sum P2_ANCHOR=group_mix \
-        RUN_NAME="bord_abl_A1_single_lora_r384_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    # ------------------------------------------------------------------------
-    # 3-4. Ablation A4: Gamma sweep (gamma=0.0 no splitting; gamma=1.0 boundary check)
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [3/9] ABLATION A4a: gamma_max=0.0 (no JSD repulsion, r=128, Full-Vocab)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
-        GAMMA_MAX=0.0 \
-        RUN_NAME="bord_abl_A4a_gamma0p0_r128_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    echo; echo ">>> [4/9] ABLATION A4b: gamma_max=1.0 (Theorem 4.3 boundary check, r=128, Full-Vocab)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
-        GAMMA_MAX=1.0 \
-        RUN_NAME="bord_abl_A4b_gamma1p0_r128_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    # ------------------------------------------------------------------------
-    # 5. Ablation A5: B-only ortho (like old OS-VDKL) vs Bi-ortho (A+B)
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [5/9] ABLATION A5: B-only orthogonality (no A-ortho, r=128, Full-Vocab)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
-        ORTHO_MODE=b_only \
-        RUN_NAME="bord_abl_A5_b_only_r128_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    # ------------------------------------------------------------------------
-    # 6. Ablation A6: TIES Merge init vs BORD Subspace Sum init (controlled P1 from MAIN)
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [6/9] ABLATION A6: TIES merge init for Phase 2 (reuses MAIN P1)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
-        REUSE_P1_RUN="${MAIN_RUN}" P2_INIT=ties \
-        RUN_NAME="bord_abl_A6_ties_init_r128_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    # ------------------------------------------------------------------------
-    # 7. Ablation A7: Phase-2 single best expert p_E anchor vs Group Mixture Q_bar_P1
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [7/9] ABLATION A7: Phase-2 single expert p_E anchor (reuses MAIN P1)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
-        REUSE_P1_RUN="${MAIN_RUN}" P2_ANCHOR=single_expert \
-        RUN_NAME="bord_abl_A7_p2_single_expert_r128_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    # ------------------------------------------------------------------------
-    # 8-9. Reviewer-2 Ablations B1 & B2 (vs direct raw Teacher RKL)
-    # ------------------------------------------------------------------------
-    echo; echo ">>> [8/9] ABLATION B1: Direct 1-Phase FKL(p_T||q_S) + beta*RKL(q_S||p_T)"
-    SKIP_PHASE1=1 P2_ANCHOR=teacher \
-        RUN_NAME="bord_abl_B1_direct_1phase_teacher_v2" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-
-    echo; echo ">>> [9/9] ABLATION B2: Phase-1 Subspace Sum Init + Phase-2 RKL(q_S||p_T) (reuses MAIN P1)"
-    VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 \
-        REUSE_P1_RUN="${MAIN_RUN}" P2_ANCHOR=teacher \
-        RUN_NAME="bord_abl_B2_p2_anchor_teacher_r128_fullvocab" \
-        bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
-fi
 
 # Print AND persist master summary across all completed GPT-2 runs (Markdown + JSON)
 python - "${RESULTS_ROOT}" <<'PY'

@@ -259,6 +259,9 @@ def verify_fold(base_dir, state, folded, expert_id):
 
 
 def main():
+    # CPU SVD/LAPACK with torch's default thread count (=all 128 cores here) spins for 15+ min
+    # on a single 768x3072 svdvals; a small pool finishes in seconds.
+    torch.set_num_threads(max(1, min(int(os.environ.get("BORD_MERGE_THREADS", "16")), torch.get_num_threads())))
     parser = argparse.ArgumentParser()
     parser.add_argument("--phase1-ckpt", required=True)
     parser.add_argument("--out", required=True)

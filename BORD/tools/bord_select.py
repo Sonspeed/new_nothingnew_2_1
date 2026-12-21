@@ -7,7 +7,7 @@ Usage:
 Writes ``<cache>/selection.json`` with:
   - best_sum_name / best_sum_lambda / best_sum_path
   - best_expert_name / best_expert_path
-  - student_init_path (merged_sum_<lam*>, merged_ties, or sft_init)
+  - student_init_path (merged_sum_<lam*>, merged_ties, best of both [best_merge], or sft_init)
   - rkl_target_path (phase1_ckpt for group_mix, best_expert for single_expert, "" for teacher)
   - dev_delta_sum_vs_mean_expert, dev_delta_sum_vs_ties
 """
@@ -40,7 +40,7 @@ def _pick_best(names, scores, metric):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", required=True)
-    parser.add_argument("--student-init", choices=["sum", "ties", "sft"], default="sum")
+    parser.add_argument("--student-init", choices=["sum", "ties", "best_merge", "sft"], default="sum")
     parser.add_argument("--p2-anchor", choices=["group_mix", "single_expert", "teacher"], default="group_mix")
     parser.add_argument("--sft-init", default=None)
     parser.add_argument("--metric", choices=["rougeL", "loss"], default="rougeL")
@@ -83,6 +83,13 @@ def main():
     elif args.student_init == "ties":
         init_name = "merged_ties"
         init_path = candidates["merged_ties"]
+    elif args.student_init == "best_merge":
+        # Best dev score among ALL Subspace Sums (every lambda) + TIES; experts are never chosen.
+        merge_names = sum_names + (["merged_ties"] if "merged_ties" in scores else [])
+        if not merge_names:
+            sys.exit("[bord_select] best_merge: no merged_sum_* / merged_ties candidates found")
+        init_name = _pick_best(merge_names, scores, args.metric)
+        init_path = candidates[init_name]
     else:
         if not args.sft_init:
             sys.exit("[bord_select] --student-init sft requires --sft-init")
