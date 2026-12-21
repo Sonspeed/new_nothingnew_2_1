@@ -1,0 +1,49 @@
+Evaluating /dev/shm/aiskylimit_new_nothingnew_2/bord/results/gpt2/train/0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/1428 (tag=0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/1428, backend=auto, python=python, score_py=/venv/main/bin/python, gpus=0, uinst_dev_num=10000) -> /dev/shm/aiskylimit_new_nothingnew_2/bord_results/gpt2/eval_main
+[data] dolly-512          500 examples loaded
+[data] self_inst-512      242 examples loaded
+[data] vicuna-512          80 examples loaded
+[data] sinst_11_-512     1694 examples loaded
+[data] uinst_11_-512    10000 examples loaded
+[data] tokenized all needed benchmarks in 3.72s
+[eval] launching 1 GPU worker(s) on GPU(s) 0 (backend=auto, dtype=float16, ngram=6)
+[worker 0 | GPU 0] vLLM unavailable (No module named 'vllm'); falling back to fast multi-GPU HF
+`torch_dtype` is deprecated! Use `dtype` instead!
+[worker 0 | GPU 0] fast HF loaded in 6.2s (dtype=torch.float16, bs=128, ngram=6)
+[eval] workers ready: gpu0=hf
+[seed=10] test | name: dolly | {'exact_match': 2.4, 'rougeL': 23.2572} | lm_loss 0.0 | avg. gen lenth: 53.336
+[seed=10] test | name: self_inst | {'exact_match': 0.4132, 'rougeL': 11.5761} | lm_loss 0.0 | avg. gen lenth: 56.93801652892562
+[seed=10] test | name: vicuna | {'exact_match': 0.0, 'rougeL': 14.5676} | lm_loss 0.0 | avg. gen lenth: 93.075
+[seed=10] test | name: sinst_11_ | {'exact_match': 0.0, 'rougeL': 24.2563} | lm_loss 0.0 | avg. gen lenth: 32.963990554899645
+[seed=10] test | name: uinst_11_ | {'exact_match': 0.11, 'rougeL': 25.1761} | lm_loss 0.0 | avg. gen lenth: 33.4206
+[seed=10] 12516 prompts done in 370.1s (33.8 prompts/s; gpu0:370.0s) + ROUGE 2.7s
+[seed=20] test | name: dolly | {'exact_match': 2.8, 'rougeL': 23.2231} | lm_loss 0.0 | avg. gen lenth: 56.668
+[seed=20] test | name: self_inst | {'exact_match': 0.4132, 'rougeL': 12.8396} | lm_loss 0.0 | avg. gen lenth: 50.83884297520661
+[seed=20] test | name: vicuna | {'exact_match': 0.0, 'rougeL': 14.3548} | lm_loss 0.0 | avg. gen lenth: 92.05
+[seed=20] test | name: sinst_11_ | {'exact_match': 0.059, 'rougeL': 23.3952} | lm_loss 0.0 | avg. gen lenth: 34.52420306965762
+[seed=20] test | name: uinst_11_ | {'exact_match': 0.16, 'rougeL': 25.2367} | lm_loss 0.0 | avg. gen lenth: 33.1583
+[seed=20] 12516 prompts done in 351.4s (35.6 prompts/s; gpu0:351.2s) + ROUGE 2.4s
+[seed=30] test | name: dolly | {'exact_match': 2.0, 'rougeL': 23.1985} | lm_loss 0.0 | avg. gen lenth: 51.2
+[seed=30] test | name: self_inst | {'exact_match': 0.4132, 'rougeL': 11.4715} | lm_loss 0.0 | avg. gen lenth: 50.082644628099175
+[seed=30] test | name: vicuna | {'exact_match': 0.0, 'rougeL': 14.3205} | lm_loss 0.0 | avg. gen lenth: 84.7
+[seed=30] test | name: sinst_11_ | {'exact_match': 0.059, 'rougeL': 23.2946} | lm_loss 0.0 | avg. gen lenth: 33.83943329397875
+[seed=30] test | name: uinst_11_ | {'exact_match': 0.08, 'rougeL': 24.9742} | lm_loss 0.0 | avg. gen lenth: 33.4537
+[seed=30] 12516 prompts done in 351.2s (35.6 prompts/s; gpu0:351.1s) + ROUGE 2.4s
+[seed=40] test | name: dolly | {'exact_match': 2.6, 'rougeL': 24.0423} | lm_loss 0.0 | avg. gen lenth: 53.348
+[seed=40] test | name: self_inst | {'exact_match': 0.4132, 'rougeL': 11.452} | lm_loss 0.0 | avg. gen lenth: 51.00413223140496
+[seed=40] test | name: vicuna | {'exact_match': 0.0, 'rougeL': 14.2981} | lm_loss 0.0 | avg. gen lenth: 104.2375
+[seed=40] test | name: sinst_11_ | {'exact_match': 0.0, 'rougeL': 23.247} | lm_loss 0.0 | avg. gen lenth: 35.38429752066116
+[seed=40] test | name: uinst_11_ | {'exact_match': 0.16, 'rougeL': 25.3944} | lm_loss 0.0 | avg. gen lenth: 33.5611
+[seed=40] 12516 prompts done in 351.3s (35.6 prompts/s; gpu0:351.2s) + ROUGE 2.4s
+[seed=50] test | name: dolly | {'exact_match': 3.2, 'rougeL': 23.1395} | lm_loss 0.0 | avg. gen lenth: 51.126
+[seed=50] test | name: self_inst | {'exact_match': 0.4132, 'rougeL': 11.203} | lm_loss 0.0 | avg. gen lenth: 47.50413223140496
+[seed=50] test | name: vicuna | {'exact_match': 0.0, 'rougeL': 14.0542} | lm_loss 0.0 | avg. gen lenth: 93.95
+[seed=50] test | name: sinst_11_ | {'exact_match': 0.0, 'rougeL': 23.3321} | lm_loss 0.0 | avg. gen lenth: 34.48701298701299
+[seed=50] test | name: uinst_11_ | {'exact_match': 0.1, 'rougeL': 25.171} | lm_loss 0.0 | avg. gen lenth: 33.6759
+[seed=50] 12516 prompts done in 349.4s (35.8 prompts/s; gpu0:349.2s) + ROUGE 2.3s
+[eval] finished 0.1B_1.5B#bord/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/1428 in 1805.0s total
+0.1B_1.5B#bord_B_bord_main_k3_r128_fullvocab_g0p5_mu0p5_phase2/1428
+dolly-512       | 23.37 (0.34) | [23.2572, 23.2231, 23.1985, 24.0423, 23.1395]
+self_inst-512   | 11.71 (0.58) | [11.5761, 12.8396, 11.4715, 11.452, 11.203]
+vicuna-512      | 14.32 (0.16) | [14.5676, 14.3548, 14.3205, 14.2981, 14.0542]
+sinst_11_-512   | 23.51 (0.38) | [24.2563, 23.3952, 23.2946, 23.247, 23.3321]
+uinst_11_-512   | 25.19 (0.13) | [25.1761, 25.2367, 24.9742, 25.3944, 25.171]
