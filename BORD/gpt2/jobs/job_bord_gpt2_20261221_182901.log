@@ -29274,3 +29274,5 @@ Saved master summary -> /dev/shm/aiskylimit_new_nothingnew_2/bord_results/master
 [hf]   gpt2/master/master_summary.md <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/master_summary.md
 [hf]   gpt2/jobs/job_bord_gpt2_20261221_182901.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_182901.log
 [hf] pushed logs=3 model_dirs=0 dry_run=0
+[git] pushed 3 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
+=== BORD GPT-2 FULL job finished: 2026-12-21 22:18:59 ===
