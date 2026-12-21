@@ -95,7 +95,7 @@ python "${ROOT}/tools/test_bord.py"
 # ============================================================================
 MAIN_RUN="bord_main_k3_r128_fullvocab_g0p5_mu0p5"
 echo; echo ">>> [1/1] MAIN BORD (Protocol B, Full-Vocab + Full JSD, K=3 r=128, Bi-Ortho mu=0.5, Q_bar_P1, P2 init = best of Sum/TIES)"
-VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 P2_INIT=best_merge \
+VOCAB_MODE=full_vocab JSD_SCOPE=full K=3 RANK=128 ALPHA=128 INIT_SCALE=0.01 MU_ORTHO=0.5 P2_INIT="${P2_INIT:-best_merge}" \
     RUN_NAME="${MAIN_RUN}" \
     bash "${ROOT}/scripts/run_bord.sh" --preset gpt2_0.1b
 
