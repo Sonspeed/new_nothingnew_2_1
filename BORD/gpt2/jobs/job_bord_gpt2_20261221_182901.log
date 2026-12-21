@@ -29212,3 +29212,47 @@ Mean ± std over evaluation seeds 10, 20, 30, 40, 50. Paper rows from WASD (arXi
 [hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl
 [hf]   gpt2/jobs/job_bord_gpt2_20261221_182901.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_182901.log
 [hf] pushed logs=40 model_dirs=1 dry_run=0
+[git] pushed 55 file(s) -> origin/bord-results (/workspace/new_nothingnew_2_1-bord-results)
+
+ALL DONE - 13420s
+report:           /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/report.md
+analysis metrics: /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/analysis_metrics.json
+logs & results:   /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5
+saved best model: /dev/shm/aiskylimit_new_nothingnew_2/bord/saved_models/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/best
+[hf] dataset sonspeed/bord-results: 1 commit with 35 file(s) - BORD B_bord_main_k3_r128_fullvocab_g0p5_mu0p5: logs & results @ 2026-12-21 22:18:45 UTC
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/eval_summary/0.1B_1.5B#bord_B_bord_main_k3_r128_fullvocab_g0p5_mu0p5_phase2#1428.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/eval_summary/0.1B_1.5B#bord_B_bord_main_k3_r128_fullvocab_g0p5_mu0p5_phase2#1428.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/best_step.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/best_step.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/time_estimate.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/val_scores.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/train_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase2/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/selection.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/selection.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/manifest.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/manifest.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/phase1_step.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/phase1_step.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/bridge_diagnostics.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/bridge_diagnostics.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/args.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/time_estimate.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_scores.json
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/phase1/train_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert1/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert0/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/expert2/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_0p8/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_1p0/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invK/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_sum_invSqrtK/val_metrics.jsonl
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/log.txt <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/log.txt
+[hf]   gpt2/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/B_bord_main_k3_r128_fullvocab_g0p5_mu0p5/cache/val/merged_ties/val_metrics.jsonl
+[hf]   gpt2/jobs/job_bord_gpt2_20261221_182901.log <= /dev/shm/aiskylimit_new_nothingnew_2/bord_results/logs/job_bord_gpt2_20261221_182901.log
+[hf] pushed logs=35 model_dirs=0 dry_run=0
